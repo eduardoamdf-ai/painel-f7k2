@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel de Saúde – Seu Neto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --teal: #0f766e;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --indigo: #4338ca;
+      --indigo-soft: #eef2ff;
+      --purple: #7e22ce;
+      --purple-soft: #faf5ff;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --sky: #0369a1;
+      --sky-soft: #f0f9ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(15, 41, 66, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f2942 0%, #0e5a6d 55%, #059669 100%);
+      color: #fff;
+      padding: 26px 0 22px;
+      border-bottom: 5px solid #34d399;
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.2);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+    .badge.highlight {
+      background: #10b981;
+      border-color: #6ee7b7;
+      color: #052e16;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .btn:active { transform: translateY(0); }
+    .btn-pdf { background: #fbbf24; color: #0f172a; }
+    .btn-wa { background: #22c55e; color: #052e16; }
+    .btn-print { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+
+    /* Sticky Tabs */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(241, 245, 249, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.22);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Section Headers */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin: 0 0 14px;
+      border-left: 5px solid var(--navy);
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .section-title.teal { border-left-color: var(--teal); background: #f0fdfa; color: #115e59; }
+    .section-title.indigo { border-left-color: var(--indigo); background: var(--indigo-soft); color: #312e81; }
+    .section-title.purple { border-left-color: var(--purple); background: var(--purple-soft); color: #581c87; }
+    .section-title.amber { border-left-color: var(--amber); background: var(--amber-soft); color: #78350f; }
+    .section-title.rose { border-left-color: var(--rose); background: var(--rose-soft); color: #881337; }
+    .section-title.sky { border-left-color: var(--sky); background: var(--sky-soft); color: #0c4a6e; }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--teal);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .kpi-card.good { border-top-color: #10b981; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 50%); }
+    .kpi-card.warn { border-top-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 50%); }
+    .kpi-card.alert { border-top-color: #e11d48; background: linear-gradient(180deg, #fff1f2 0%, #ffffff 50%); }
+    .kpi-card.info { border-top-color: #4f46e5; background: linear-gradient(180deg, #eef2ff 0%, #ffffff 50%); }
+
+    .kpi-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill.good { background: #d1fae5; color: #065f46; }
+    .pill.warn { background: #fef3c7; color: #92400e; }
+    .pill.alert { background: #ffe4e6; color: #9f1239; }
+    .pill.info { background: #e0e7ff; color: #3730a3; }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .kpi-val small { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .kpi-meta { font-size: 0.8rem; color: var(--muted); }
+
+    /* Two-column boxes */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    /* Timeline */
+    .timeline { list-style: none; position: relative; padding-left: 20px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: #cbd5e1;
+    }
+    .timeline li {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+    .timeline li::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #99f6e4;
+    }
+    .timeline li.warn::before { background: #d97706; box-shadow: 0 0 0 2px #fde68a; }
+    .timeline li.alert::before { background: #e11d48; box-shadow: 0 0 0 2px #fecdd3; }
+    .timeline strong { color: var(--navy); }
+
+    /* Highlights list */
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .clean-list li {
+      font-size: 0.89rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border-left: 4px solid #cbd5e1;
+    }
+    .clean-list li.good { border-left-color: #10b981; background: #f0fdf4; }
+    .clean-list li.warn { border-left-color: #f59e0b; background: #fffbeb; }
+    .clean-list li.alert { border-left-color: #e11d48; background: #fff1f2; }
+    .clean-list li.purple { border-left-color: #9333ea; background: #faf5ff; }
+
+    /* Charts */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .chip.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .chart-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .chart-card h3 { font-size: 0.96rem; color: var(--navy); margin-bottom: 2px; }
+    .chart-card p { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+    .chart-box { position: relative; height: 245px; width: 100%; }
+
+    /* Table */
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .search-input {
+      flex: 1 1 220px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .table-wrap {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 820px;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: center;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    th.sticky-col, td.sticky-col {
+      position: sticky;
+      left: 0;
+      text-align: left;
+      z-index: 3;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--navy);
+    }
+    thead th.sticky-col { background: #0a1e30; z-index: 4; color: #fff; }
+    td.ref-col { color: var(--muted); font-size: 0.76rem; background: #f8fafc; }
+    td.val-low { color: #1d4ed8; background: #eff6ff; font-weight: 700; }
+    td.val-high { color: #be123c; background: #fff1f2; font-weight: 700; }
+    td.val-warn { color: #b45309; background: #fffbeb; font-weight: 700; }
+    td.val-ok { color: #047857; background: #ecfdf5; font-weight: 600; }
+    td.latest-col { outline: 2px solid #0ea5e9; outline-offset: -2px; }
+
+    /* Progress Bars (Sabin) */
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
+    .bar-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+    .bar-track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-fill.good { background: linear-gradient(90deg, #10b981, #059669); }
+    .bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #d97706); }
+    .bar-fill.alert { background: linear-gradient(90deg, #fb7185, #e11d48); }
+    .bar-fill.indigo { background: linear-gradient(90deg, #6366f1, #4338ca); }
+    .bar-ref { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+
+    /* Accordion */
+    details.accordion {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+    details.accordion summary {
+      font-weight: 700;
+      color: #0369a1;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    details.accordion .acc-body {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #0f172a;
+    }
+    details.accordion ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Mini Table */
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 0; }
+    .mini-table th, .mini-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: normal; }
+    .mini-table thead th { background: #f1f5f9; color: var(--navy); position: static; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .check-item.done { background: #ecfdf5; border-color: #a7f3d0; }
+    .check-item.done .check-text { text-decoration: line-through; color: var(--muted); }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+    .check-text { font-size: 0.89rem; flex: 1; }
+    .check-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .check-tag.alta { background: #ffe4e6; color: #9f1239; }
+    .check-tag.media { background: #fef3c7; color: #92400e; }
+    .check-tag.ok { background: #d1fae5; color: #065f46; }
+
+    .add-check-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .add-check-row input {
+      flex: 1 1 240px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding: 0 16px;
+    }
+
+    /* Modal PDF & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      text-align: center;
+    }
+    .modal-box h3 { color: var(--navy); margin-bottom: 8px; }
+    .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Print */
+    @media print {
+      body { background: #fff; padding-bottom: 0; }
+      .tabs-wrap, .actions, .table-tools, .filter-row, .add-check-row, .btn-reset-wrap { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 22px; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .kpi-card, .section-title, td, .pill, .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .table-wrap { overflow: visible; box-shadow: none; }
+      table { min-width: 0; font-size: 0.72rem; }
+      th.sticky-col, td.sticky-col { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <h1 id="hdr-title">Painel de Saúde – Seu Neto</h1>
+          <p class="hero-sub" id="hdr-sub"></p>
+          <div class="badges" id="hdr-badges"></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-wa" type="button" onclick="copiarWhatsApp()">📋 Resumo WhatsApp</button>
+          <button class="btn btn-pdf" type="button" id="btn-gerar-pdf" onclick="gerarPDF()">⬇️ Baixar PDF</button>
+          <button class="btn btn-print" type="button" onclick="imprimirPagina()">🖨️ Imprimir</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap">
+    <div class="container">
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" type="button" data-tab="visao">📊 Visão Geral</button>
+        <button class="tab-btn" type="button" data-tab="graficos">📈 Gráficos</button>
+        <button class="tab-btn" type="button" data-tab="tabela">📋 Tabela Completa</button>
+        <button class="tab-btn" type="button" data-tab="imagem">🧪 Imagem &amp; Sabin</button>
+        <button class="tab-btn" type="button" data-tab="checklist">✅ Checklist</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: VISÃO GERAL -->
+    <section id="tab-visao" class="tab-panel active">
+      <h2 class="section-title teal">Como está o quadro hoje (última coleta: <span id="ultima-data-lbl"></span>)</h2>
+      <div class="cards-grid" id="kpi-grid"></div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h2 class="section-title indigo">Destaques Clínicos Atuais</h2>
+          <ul class="clean-list" id="destaques-list"></ul>
+        </div>
+        <div class="panel">
+          <h2 class="section-title sky">Linha do Tempo Resumida</h2>
+          <ul class="timeline" id="timeline-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: GRÁFICOS -->
+    <section id="tab-graficos" class="tab-panel">
+      <h2 class="section-title indigo">Evolução Visual dos Principais Marcadores</h2>
+      <div class="filter-row">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Período:</span>
+        <button class="chip active" type="button" data-range="all" onclick="mudarPeriodo('all')">Todo período (26/11 – 19/12)</button>
+        <button class="chip" type="button" data-range="dez" onclick="mudarPeriodo('dez')">Dezembro (01/12 – 19/12)</button>
+        <button class="chip" type="button" data-range="rec" onclick="mudarPeriodo('rec')">Últimos exames (10/12 – 19/12)</button>
+      </div>
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Ureia &amp; Creatinina</h3>
+          <p>Toxinas renais (queda indica boa depuração pelas sessões de diálise)</p>
+          <div class="chart-box"><canvas id="chartRenal"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Fósforo &amp; Cálcio</h3>
+          <p>Equilíbrio mineral (Cálcio ref.: 8,8–10,0 | Fósforo ref.: 2,3–4,7 mg/dL)</p>
+          <div class="chart-box"><canvas id="chartMinerais"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Hemoglobina &amp; Plaquetas</h3>
+          <p>Anemia leve em atenção e recuperação consistente das plaquetas</p>
+          <div class="chart-box"><canvas id="chartHemo"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Paratormônio (PTH Intacto)</h3>
+          <p>Queda expressiva após reposição de Vitamina D (SES-DF e Sabin)</p>
+          <div class="chart-box"><canvas id="chartPth"></canvas></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TABELA COMPLETA -->
+    <section id="tab-tabela" class="tab-panel">
+      <h2 class="section-title teal">Série Laboratorial Consolidada (26/11 a 19/12/2026)</h2>
+      <div class="table-tools">
+        <input class="search-input" type="search" id="buscaExame" placeholder="Buscar exame (ex.: ureia, fósforo, potássio, plaquetas)..." oninput="renderTabela()" />
+        <div class="filter-row" style="margin-bottom:0;">
+          <button class="chip active" type="button" data-cat="todos" onclick="mudarCategoria('todos')">Todos</button>
+          <button class="chip" type="button" data-cat="renal" onclick="mudarCategoria('renal')">Função Renal</button>
+          <button class="chip" type="button" data-cat="eletr" onclick="mudarCategoria('eletr')">Eletrólitos &amp; Minerais</button>
+          <button class="chip" type="button" data-cat="hemo" onclick="mudarCategoria('hemo')">Hemograma</button>
+          <button class="chip" type="button" data-cat="outros" onclick="mudarCategoria('outros')">Metabolismo &amp; Fígado</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="tabela-exames"></table>
+      </div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:8px;">
+        Legenda visual: <span class="pill good">Normal</span> <span class="pill warn">Atenção leve</span> <span class="pill alert">Acima da ref.</span> <span class="pill info">Abaixo da ref.</span> — Última coluna destacada em azul (19/12/2026).
+      </p>
+    </section>
+
+    <!-- TAB 4: IMAGEM & SABIN -->
+    <section id="tab-imagem" class="tab-panel">
+      <div class="two-col">
+        <div class="panel">
+          <h2 class="section-title purple">Sabin – Ferro &amp; Metabolismo Ósseo (12/12)</h2>
+          <div class="bar-list" id="sabin-bars"></div>
+        </div>
+        <div class="panel">
+          <h2 class="section-title sky">Ultrassonografias (08/12 e 14/12)</h2>
+          <div id="ultrassom-box"></div>
+          <details class="accordion">
+            <summary>Entender melhor: o que são os cistos renais?</summary>
+            <div class="acc-body">
+              <ul>
+                <li>São pequenas bolsas benignas cheias de líquido claro ("cistos simples anecoicos"), sem caráter tumoral.</li>
+                <li>Na doença renal policística, dezenas de cistos crescem lentamente nos dois rins ao longo de décadas (maiores medidos em 08/12: <strong>7,1 cm</strong> à direita e <strong>5,9 cm</strong> à esquerda), comprimindo o tecido saudável e reduzindo a filtração.</li>
+                <li>Costumam ter origem hereditária e frequentemente se associam à pressão arterial elevada.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h2 class="section-title rose">Troponina Cardíaca &amp; Tireoide</h2>
+          <div id="cardio-tireoide-box"></div>
+        </div>
+        <div class="panel">
+          <h2 class="section-title amber">Sorologias, Urina &amp; Outros Registros</h2>
+          <div id="sorologias-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <h2 class="section-title amber" style="margin:0;flex:1 1 260px;">Checklist para as Próximas Avaliações Médicas</h2>
+          <div class="btn-reset-wrap" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" onclick="copiarChecklist()">📋 Copiar Pauta</button>
+            <button class="btn btn-outline" type="button" onclick="resetarChecklist()">Restaurar padrão</button>
+          </div>
+        </div>
+        <div id="checklist-container"></div>
+        <div class="add-check-row">
+          <input type="text" id="novoItemCheck" placeholder="Adicionar nova dúvida ou pendência para o médico..." />
+          <button class="btn btn-primary" type="button" onclick="adicionarItemCheck()">+ Adicionar</button>
+        </div>
+        <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">
+          As marcações ficam salvas localmente apenas neste navegador/aparelho.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Painel de acompanhamento familiar</strong> — dados organizados a partir dos laudos laboratoriais e de imagem enviados pela família (SES-DF e Sabin). Não substitui prontuário oficial nem avaliação médica.</p>
+  </footer>
+
+  <!-- Modal PDF Fallback -->
+  <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="modal-box">
+      <h3 id="pdfModalTitle">PDF pronto!</h3>
+      <p id="pdfModalMsg">O relatório colorido foi gerado. Se o download não iniciar automaticamente, use os botões abaixo.</p>
+      <div class="modal-actions">
+        <a id="pdfDownloadLink" class="btn btn-primary" download="painel_saude_seu_neto.pdf" style="text-decoration:none;">⬇️ Salvar arquivo PDF</a>
+        <a id="pdfOpenLink" class="btn btn-outline" target="_blank" rel="noopener" style="text-decoration:none;">↗ Abrir em nova aba</a>
+        <button class="btn btn-outline" type="button" onclick="fecharModalPdf()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       CENTRAL DE DADOS — EDITE APENAS ESTE OBJETO QUANDO SAÍREM NOVOS EXAMES
+       (Sem CPF, telefone, endereço ou número de prontuário por privacidade)
+       ========================================================================= */
+    const RELATORIO_DADOS = {
+      paciente: {
+        nomeExibicao: "Seu Neto", // Troque aqui se desejar exibir o nome completo
+        perfil: "78 anos • Masculino • Acompanhamento Nefrológico Familiar",
+        ultimaAtualizacao: "19/12/2026",
+        periodo: "26/11/2026 a 19/12/2026",
+        badges: [
+          { texto: "DRC Estágio 5", destaque: false },
+          { texto: "Em Hemodiálise", destaque: true },
+          { texto: "Doença Renal Policística", destaque: false },
+          { texto: "Atualizado em 19/12/2026", destaque: false }
+        ]
+      },
+
+      // Ordem cronológica das coletas da tabela principal
+      datas: ["26/11", "28/11", "30/11", "01/12", "03/12", "05/12", "06/12", "10/12", "12/12", "17/12", "19/12"],
+
+      // Cartões de status da aba Visão Geral
+      kpis: [
+        {
+          titulo: "Ureia & Creatinina",
+          valor: "128 / 4,25",
+          unidade: "mg/dL",
+          status: "good",
+          tag: "Melhor nível",
+          meta: "eTFG estimada: 14 mL/min (26/11 era 275 / 7,83)"
+        },
+        {
+          titulo: "Cálcio Sérico",
+          valor: "8,0",
+          unidade: "mg/dL",
+          status: "alert",
+          tag: "Atenção",
+          meta: "Ref.: 8,8 – 10,0 • Caiu de 9,2 (17/12) para 8,0"
+        },
+        {
+          titulo: "Fósforo",
+          valor: "5,9",
+          unidade: "mg/dL",
+          status: "warn",
+          tag: "Em queda",
+          meta: "Ref.: 2,3 – 4,7 • Baixou de 7,4 (17/12)"
+        },
+        {
+          titulo: "Potássio",
+          valor: "4,9",
+          unidade: "mmol/L",
+          status: "good",
+          tag: "Normalizado",
+          meta: "Ref.: 3,5 – 5,1 • Voltou à faixa normal"
+        },
+        {
+          titulo: "Hemoglobina",
+          valor: "10,2",
+          unidade: "g/dL",
+          status: "alert",
+          tag: "Anemia leve",
+          meta: "Ref.: 13,5 – 17,5 • Caiu gradualmente desde 05/12 (11,9)"
+        },
+        {
+          titulo: "Plaquetas",
+          valor: "244",
+          unidade: "mil/µL",
+          status: "good",
+          tag: "Em alta",
+          meta: "Ref.: 150 – 450 • Maior valor da série (121 em 26/11)"
+        }
+      ],
+
+      destaques: [
+        { tipo: "good", texto: "<strong>Função renal (19/12):</strong> melhor patamar registrado no período — Ureia 128 mg/dL, Creatinina 4,25 mg/dL e eTFG 14 mL/min." },
+        { tipo: "good", texto: "<strong>Potássio e Fósforo:</strong> potássio voltou ao normal (4,9 mmol/L) e fósforo caiu de 7,4 para 5,9 mg/dL. Sódio normal (136 mmol/L, no limite inferior)." },
+        { tipo: "alert", texto: "<strong>Cálcio baixo (19/12):</strong> 8,0 mg/dL (menor valor da série). Acompanhar com a equipe médica, especialmente se houver tremores ou espasmos musculares." },
+        { tipo: "alert", texto: "<strong>Anemia e ferro:</strong> hemoglobina baixou para 10,2 g/dL (com eritroblastos em 0,12 mil/µL em 19/12). No Sabin (12/12), ferritina normal (227), mas saturação de transferrina baixa (12%)." },
+        { tipo: "purple", texto: "<strong>Troponina I ultrassensível:</strong> 27,6 ng/L (11/12) e 33,6 ng/L (12/12), acima de 12,0. Leve elevação merece correlação clínica/eletrocardiograma." },
+        { tipo: "warn", texto: "<strong>Vacinação &amp; laudo de urina:</strong> Anti-HBs em 2,0 UI/L (não reagente — checar reforço da Hepatite B). Conferir via original da urocultura de 05/12." }
+      ],
+
+      timeline: [
+        { cls: "", data: "26/11", texto: "Admissão com ureia 275 mg/dL, creatinina 7,83 mg/dL, fósforo 8,2 mg/dL e plaquetas 121 mil/µL." },
+        { cls: "", data: "28/11 – 03/12", texto: "Início da hemodiálise, queda expressiva das toxinas (ureia chegou a 103 em 03/12). PTH inicial: 365,2 pg/mL; Anti-HBs: 2,0 UI/L." },
+        { cls: "warn", data: "05/12 – 06/12", texto: "PTH caiu para 188,3 pg/mL. VHS 55 mm/h. EAS sem infecção; urocultura com texto truncado a confirmar no original." },
+        { cls: "", data: "08/12", texto: "US renal confirmou doença renal policística (maiores cistos: 7,1 cm D / 5,9 cm E). Coleta de sangue não realizada (paciente ausente)." },
+        { cls: "warn", data: "10/12 – 12/12", texto: "Subida de ureia/fósforo antes de sessão. Troponina 27,6 → 33,6 ng/L. Sabin (12/12): Vit D 44 ng/mL, PTH 99,6 pg/mL, Saturação de transferrina 12%." },
+        { cls: "", data: "14/12", texto: "US de parede abdominal: diástase 2,7 cm e duas pequenas hérnias gordurosas — reforça segurança da hemodiálise." },
+        { cls: "alert", data: "17/12 – 19/12", texto: "Em 19/12: melhor ureia/creatinina (128/4,25), potássio normal (4,9), plaquetas 244 mil/µL, porém cálcio caiu para 8,0 e Hb para 10,2 g/dL." }
+      ],
+
+      // Tabela completa — ordem das colunas corresponde ao array `datas`
+      exames: [
+        { nome: "Ureia", unid: "mg/dL", cat: "renal", ref: "18 – 55", min: 18, max: 55, vals: [275, 247, 146, 141, 103, 125, 160, 190, 187, 141, 128] },
+        { nome: "Creatinina", unid: "mg/dL", cat: "renal", ref: "0,70 – 1,30", min: 0.70, max: 1.30, dec: 2, vals: [7.83, 5.78, 4.55, 4.82, 4.44, 4.65, 5.40, 6.02, 5.31, 5.07, 4.25] },
+        { nome: "eTFG (CKD-EPI)", unid: "mL/min", cat: "renal", ref: "≥ 90", min: 90, max: 999, vals: [7, 9, 13, 12, 13, 12, 10, 9, 10, 11, 14] },
+
+        { nome: "Fósforo", unid: "mg/dL", cat: "eletr", ref: "2,3 – 4,7", min: 2.3, max: 4.7, dec: 1, vals: [8.2, 6.8, 4.8, 4.7, 4.5, 6.0, 6.3, 7.2, 5.7, 7.4, 5.9] },
+        { nome: "Potássio", unid: "mmol/L", cat: "eletr", ref: "3,5 – 5,1", min: 3.5, max: 5.1, dec: 1, vals: [5.2, 4.9, 3.8, 5.3, 4.9, 5.3, 5.4, 5.4, 5.5, 5.2, 4.9] },
+        { nome: "Cálcio", unid: "mg/dL", cat: "eletr", ref: "8,8 – 10,0", min: 8.8, max: 10.0, dec: 1, vals: [8.9, 9.3, 8.6, 8.8, 8.9, 8.6, null, 8.4, 8.5, 9.2, 8.0] },
+        { nome: "Sódio", unid: "mmol/L", cat: "eletr", ref: "136 – 145", min: 136, max: 145, vals: [141, 142, 139, 140, 138, 141, 140, 139, null, null, 136] },
+
+        { nome: "Hemácias", unid: "x10⁶/µL", cat: "hemo", ref: "4,30 – 5,70", min: 4.30, max: 5.70, dec: 2, vals: [4.08, 3.88, 3.95, 3.98, 3.93, 4.08, 3.89, 3.72, 3.66, 3.69, 3.48] },
+        { nome: "Hemoglobina", unid: "g/dL", cat: "hemo", ref: "13,5 – 17,5", min: 13.5, max: 17.5, dec: 1, vals: [12.1, 11.4, 11.5, 11.5, 11.5, 11.9, 11.4, 10.9, 10.6, 10.5, 10.2] },
+        { nome: "Hematócrito", unid: "%", cat: "hemo", ref: "39,0 – 50,0", min: 39.0, max: 50.0, dec: 1, vals: [37.7, 35.7, 36.7, 36.9, 36.6, 38.3, 36.1, 34.4, 33.9, 34.4, 31.7] },
+        { nome: "Leucócitos Totais", unid: "mil/µL", cat: "hemo", ref: "3,5 – 10,5", min: 3.5, max: 10.5, dec: 1, vals: [6.0, 5.5, 4.6, 6.8, 6.7, 7.6, 6.9, 5.9, 6.3, 5.5, 6.4] },
+        { nome: "Linfócitos Típicos", unid: "mil/µL", cat: "hemo", ref: "0,90 – 2,90", min: 0.90, max: 2.90, dec: 2, vals: [0.74, 0.49, 0.97, 1.12, 0.97, 1.06, 0.87, 0.92, 0.96, 0.97, 0.90] },
+        { nome: "Plaquetas", unid: "mil/µL", cat: "hemo", ref: "150 – 450", min: 150, max: 450, vals: [121, 123, 132, 153, 163, 193, 183, 213, 209, 211, 244] },
+
+        { nome: "Glicemia", unid: "mg/dL", cat: "outros", ref: "74 – 99", min: 74, max: 99, vals: [null, 154, 122, 148, 141, 98, 98, null, null, null, null] },
+        { nome: "Proteínas Totais", unid: "g/dL", cat: "outros", ref: "6,4 – 8,3", min: 6.4, max: 8.3, dec: 1, vals: [null, null, null, null, null, 6.6, null, 6.9, 6.4, 6.4, null] },
+        { nome: "Albumina", unid: "g/dL", cat: "outros", ref: "3,5 – 5,0", min: 3.5, max: 5.0, dec: 1, vals: [null, null, null, null, null, 4.3, null, 3.9, 3.9, 3.9, null] },
+        { nome: "TGO", unid: "U/L", cat: "outros", ref: "5 – 34", min: 5, max: 34, vals: [null, 28, null, null, null, null, 17, null, null, null, null] },
+        { nome: "TGP", unid: "U/L", cat: "outros", ref: "0 – 55", min: 0, max: 55, vals: [null, 40, null, null, null, null, 22, null, null, null, null] },
+        { nome: "Fosfatase Alcalina", unid: "U/L", cat: "outros", ref: "40 – 150", min: 40, max: 150, vals: [null, 35, null, null, null, 53, null, null, null, null, null] }
+      ],
+
+      // Série do PTH (SES-DF + Sabin)
+      pthSerie: [
+        { data: "28/11 (SES)", val: 365.2 },
+        { data: "05/12 (SES)", val: 188.3 },
+        { data: "12/12 (Sabin)", val: 99.6 }
+      ],
+
+      sabin: [
+        { nome: "Ferritina", val: 227, unid: "ng/mL", ref: "Homens: 34 – 500 ng/mL", pct: 45, status: "good", nota: "Reserva armazenada normal" },
+        { nome: "CLLF (Cap. Latente)", val: 227.1, unid: "µg/dL", ref: "Homens: 125 – 345 µg/dL", pct: 66, status: "good", nota: "Normal" },
+        { nome: "CTLF (Cap. Total)", val: 260, unid: "µg/dL", ref: "250 – 450 µg/dL", pct: 58, status: "good", nota: "Normal (limite inferior)" },
+        { nome: "Índice de Sat. de Transferrina", val: 12, unid: "%", ref: "16 – 50%", pct: 24, status: "alert", nota: "Baixo — pouco ferro circulante" },
+        { nome: "Vitamina D3 (25-OH)", val: 44, unid: "ng/mL", ref: "Grupos de risco: 30 – 60 ng/mL", pct: 73, status: "good", nota: "Faixa ideal atingida" },
+        { nome: "Paratormônio (PTH)", val: 99.6, unid: "pg/mL", ref: "Geral: 17,3 – 74,1 pg/mL", pct: 80, status: "warn", nota: "Queda expressiva (era 365,2)" }
+      ],
+
+      ultrassons: [
+        {
+          titulo: "Ultrassonografia Renal e Vias Urinárias (08/12/2026)",
+          itens: [
+            "Quadro compatível com <strong>doença renal policística</strong> (múltiplos cistos simples anecoicos nos dois rins).",
+            "Maiores cistos descritos: <strong>7,1 cm</strong> no rim direito e <strong>5,9 cm</strong> no rim esquerdo."
+          ]
+        },
+        {
+          titulo: "Ultrassonografia da Parede Abdominal (14/12/2026)",
+          itens: [
+            "<strong>Diástase dos retos abdominais</strong> na região epigástrica medindo até <strong>2,7 cm</strong>.",
+            "<strong>Hérnia supraumbilical</strong> de conteúdo gorduroso (orifício 0,3 cm; conteúdo ~0,5 × 0,5 cm).",
+            "<strong>Hérnia paraumbilical</strong> de conteúdo gorduroso (orifício 1,0 cm; conteúdo 1,7 × 1,6 cm).",
+            "Sem coleções, cistos ou calcificações na parede abdominal. Sem urgência cirúrgica imediata.",
+            "<strong>Impacto prático:</strong> reforça que a <strong>hemodiálise</strong> é a opção mais segura frente à diálise peritoneal."
+          ]
+        }
+      ],
+
+      cardioTireoide: [
+        { exame: "Troponina I (11/12 18:08)", res: "27,6 ng/L", ref: "< 12,0 ng/L", obs: "Discretamente elevada" },
+        { exame: "Troponina I (12/12 11:34)", res: "33,6 ng/L", ref: "< 12,0 ng/L", obs: "+6,0 ng/L em relação a 11/12" },
+        { exame: "TSH (28/11)", res: "6,46 mcUI/mL", ref: "0,35 – 4,94", obs: "Levemente alto (sugere repetição estável)" },
+        { exame: "T4 Livre (28/11)", res: "1,52 ng/dL", ref: "0,70 – 1,48", obs: "No limite superior" },
+        { exame: "VHS 1ª hora (06/12)", res: "55 mm/h", ref: "0 – 20 mm/h", obs: "Elevado (marcador inespecífico)" }
+      ],
+
+      sorologiasUrina: [
+        { exame: "Sífilis / Teste Rápido (28/11)", res: "Não Reagente", obs: "Normal" },
+        { exame: "Hepatite B – HBsAg (28/11)", res: "Não Reagente", obs: "Sem infecção ativa" },
+        { exame: "Hepatite B – Anti-HBc Total (28/11)", res: "Não Reagente", obs: "Sem contato prévio" },
+        { exame: "Hepatite B – Anti-HBs (28/11)", res: "2,0 UI/L (Não Reag.)", obs: "Atenção: abaixo de 10 UI/L (avaliar vacina/reforço)" },
+        { exame: "Hepatite C – Anti-HCV (28/11)", res: "Não Reagente", obs: "Normal" },
+        { exame: "EAS Urina (05/12)", res: "Proteínas + (30 mg/dL)", obs: "Nitrito, sangue e leucócitos negativos/ausentes" },
+        { exame: "Cultura de Urina (05/12)", res: "Conferir via original", obs: "Texto digitalizado exibiu 'houve crescimento bacteriano.' sem contagem nem antibiograma" },
+        { exame: "Indisponíveis (falta reagente)", res: "PCR, PSA Total/Livre", obs: "Sódio (12/12) e Ferro/Vit D na SES também indisponíveis" }
+      ],
+
+      checklistPadrao: [
+        { id: "chk1", texto: "Avaliar queda do cálcio para 8,0 mg/dL (19/12) e relação com eventuais tremores ou espasmos.", prio: "alta", done: false },
+        { id: "chk2", texto: "Discutir queda gradual da hemoglobina (11,9 → 10,2 g/dL), eritroblastos (0,12) e saturação de transferrina baixa (12% no Sabin) — necessidade de ferro EV ou eritropoetina.", prio: "alta", done: false },
+        { id: "chk3", texto: "Confirmar visualmente a via impressa da cultura de urina de 05/12 (texto possivelmente truncado).", prio: "alta", done: false },
+        { id: "chk4", texto: "Correlacionar Troponina I (27,6 → 33,6 ng/L) com sintomas e eletrocardiograma.", prio: "media", done: false },
+        { id: "chk5", texto: "Verificar controle do fósforo (5,9 – 7,4 mg/dL): ajustes alimentares ou uso de quelante.", prio: "media", done: false },
+        { id: "chk6", texto: "Solicitar orientação sobre vacinação/reforço para Hepatite B (Anti-HBs = 2,0 UI/L).", prio: "media", done: false },
+        { id: "chk7", texto: "Reavaliar TSH (6,46) e T4 Livre (1,52) em momento clínico estável.", prio: "ok", done: false },
+        { id: "chk8", texto: "Checar se exames pendentes por falta de reagente (PCR, PSA Total e Livre) precisam ser refeitos externamente.", prio: "ok", done: false }
+      ]
+    };
+
+    /* ================= ESTADO & UTILITÁRIOS ================= */
+    let currentRange = "all";
+    let currentCat = "todos";
+    let charts = {};
+    let currentPdfUrl = null;
+    const STORAGE_KEY = "painel_saude_seu_neto_checklist_v1";
+
+    function fmtNum(v, dec) {
+      if (v === null || v === undefined) return "—";
+      if (typeof dec === "number") return Number(v).toFixed(dec).replace(".", ",");
+      return String(v).replace(".", ",");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copiarTextoSeguro(texto, msgOk) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => showToast(msgOk)).catch(() => fallbackCopy(texto, msgOk));
+      } else {
+        fallbackCopy(texto, msgOk);
+      }
+    }
+    function fallbackCopy(texto, msgOk) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msgOk);
+      } catch (e) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
+    }
+
+    /* ================= RENDERIZAÇÃO ================= */
+    function initHeader() {
+      const p = RELATORIO_DADOS.paciente;
+      document.getElementById("hdr-title").textContent = "Painel de Saúde – " + p.nomeExibicao;
+      document.getElementById("hdr-sub").textContent = p.perfil + " • Série: " + p.periodo;
+      document.getElementById("ultima-data-lbl").textContent = p.ultimaAtualizacao;
+      document.getElementById("hdr-badges").innerHTML = p.badges
+        .map(b => `<span class="badge ${b.destaque ? 'highlight' : ''}">${b.texto}</span>`).join("");
+    }
+
+    function renderVisaoGeral() {
+      document.getElementById("kpi-grid").innerHTML = RELATORIO_DADOS.kpis.map(k => `
+        <div class="kpi-card ${k.status}">
+          <div class="kpi-head">
+            <span class="kpi-label">${k.titulo}</span>
+            <span class="pill ${k.status}">${k.tag}</span>
+          </div>
+          <div class="kpi-val">${k.valor} <small>${k.unidade}</small></div>
+          <div class="kpi-meta">${k.meta}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("destaques-list").innerHTML = RELATORIO_DADOS.destaques
+        .map(d => `<li class="${d.tipo}">${d.texto}</li>`).join("");
+
+      document.getElementById("timeline-list").innerHTML = RELATORIO_DADOS.timeline
+        .map(t => `<li class="${t.cls}"><strong>${t.data}:</strong> ${t.texto}</li>`).join("");
+    }
+
+    function getRangeSlice() {
+      const d = RELATORIO_DADOS.datas;
+      if (currentRange === "dez") return { start: 3, end: d.length };
+      if (currentRange === "rec") return { start: 7, end: d.length };
+      return { start: 0, end: d.length };
+    }
+
+    function findExam(nomeParcial) {
+      return RELATORIO_DADOS.exames.find(e => e.nome.toLowerCase().includes(nomeParcial.toLowerCase()));
+    }
+
+    function buildChartConfigs(rangeStart, rangeEnd) {
+      const labels = RELATORIO_DADOS.datas.slice(rangeStart, rangeEnd);
+      const ureia = findExam("Ureia").vals.slice(rangeStart, rangeEnd);
+      const creat = findExam("Creatinina").vals.slice(rangeStart, rangeEnd);
+      const fosf = findExam("Fósforo").vals.slice(rangeStart, rangeEnd);
+      const calc = findExam("Cálcio").vals.slice(rangeStart, rangeEnd);
+      const hb = findExam("Hemoglobina").vals.slice(rangeStart, rangeEnd);
+      const plaq = findExam("Plaquetas").vals.slice(rangeStart, rangeEnd);
+
+      const commonOpts = (yTitle, y2Title) => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        spanGaps: true,
+        interaction: { mode: "index", intersect: false },
+        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
+        scales: {
+          y: { title: { display: !!yTitle, text: yTitle, font: { size: 10 } }, grid: { color: "#e2e8f0" } },
+          ...(y2Title ? {
+            y1: { position: "right", title: { display: true, text: y2Title, font: { size: 10 } }, grid: { drawOnChartArea: false } }
+          } : {})
+        }
+      });
+
+      return {
+        renal: {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              { label: "Ureia (mg/dL)", data: ureia, borderColor: "#0f766e", backgroundColor: "rgba(15,118,110,0.12)", tension: 0.3, fill: true, yAxisID: "y" },
+              { label: "Creatinina (mg/dL)", data: creat, borderColor: "#4338ca", backgroundColor: "rgba(67,56,202,0.08)", tension: 0.3, yAxisID: "y1" }
+            ]
+          },
+          options: commonOpts("Ureia", "Creatinina")
+        },
+        minerais: {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              { label: "Fósforo (mg/dL)", data: fosf, borderColor: "#d97706", backgroundColor: "rgba(217,119,6,0.12)", tension: 0.3, fill: true, yAxisID: "y" },
+              { label: "Cálcio (mg/dL)", data: calc, borderColor: "#0284c7", backgroundColor: "rgba(2,132,199,0.08)", tension: 0.3, yAxisID: "y1" }
+            ]
+          },
+          options: commonOpts("Fósforo", "Cálcio")
+        },
+        hemo: {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              { label: "Hemoglobina (g/dL)", data: hb, borderColor: "#e11d48", backgroundColor: "rgba(225,29,72,0.10)", tension: 0.3, fill: true, yAxisID: "y" },
+              { label: "Plaquetas (mil/µL)", data: plaq, borderColor: "#059669", backgroundColor: "rgba(5,150,105,0.08)", tension: 0.3, yAxisID: "y1" }
+            ]
+          },
+          options: commonOpts("Hemoglobina", "Plaquetas")
+        },
+        pth: {
+          type: "bar",
+          data: {
+            labels: RELATORIO_DADOS.pthSerie.map(p => p.data),
+            datasets: [{
+              label: "PTH Intacto (pg/mL)",
+              data: RELATORIO_DADOS.pthSerie.map(p => p.val),
+              backgroundColor: ["#be123c", "#f59e0b", "#10b981"],
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true, title: { display: true, text: "pg/mL", font: { size: 10 } } } }
+          }
+        }
+      };
+    }
+
+    function renderCharts() {
+      if (typeof Chart === "undefined") return;
+      const { start, end } = getRangeSlice();
+      const cfgs = buildChartConfigs(start, end);
+      Object.keys(charts).forEach(k => { if (charts[k]) charts[k].destroy(); });
+      charts.renal = new Chart(document.getElementById("chartRenal"), cfgs.renal);
+      charts.minerais = new Chart(document.getElementById("chartMinerais"), cfgs.minerais);
+      charts.hemo = new Chart(document.getElementById("chartHemo"), cfgs.hemo);
+      charts.pth = new Chart(document.getElementById("chartPth"), cfgs.pth);
+    }
+
+    function mudarPeriodo(range) {
+      currentRange = range;
+      document.querySelectorAll("[data-range]").forEach(btn => btn.classList.toggle("active", btn.dataset.range === range));
+      renderCharts();
+    }
+
+    function mudarCategoria(cat) {
+      currentCat = cat;
+      document.querySelectorAll("[data-cat]").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
+      renderTabela();
+    }
+
+    function classificarValor(ex, v) {
+      if (v === null || v === undefined) return "";
+      if (v < ex.min) return "val-low";
+      if (v > ex.max) return ex.cat === "renal" || v > ex.max * 1.12 ? "val-high" : "val-warn";
+      return "val-ok";
+    }
+
+    function renderTabela() {
+      const q = (document.getElementById("buscaExame").value || "").trim().toLowerCase();
+      const datas = RELATORIO_DADOS.datas;
+      const lastIdx = datas.length - 1;
+      const filtered = RELATORIO_DADOS.exames.filter(e =>
+        (currentCat === "todos" || e.cat === currentCat) &&
+        (!q || e.nome.toLowerCase().includes(q))
+      );
+
+      let html = `<thead><tr><th class="sticky-col">Exame (Unid.)</th>`;
+      datas.forEach((d, idx) => {
+        html += `<th ${idx === lastIdx ? 'style="background:#0369a1;"' : ''}>${d}</th>`;
+      });
+      html += `<th>Referência</th></tr></thead><tbody>`;
+
+      filtered.forEach(ex => {
+        html += `<tr><td class="sticky-col">${ex.nome} <span style="color:#64748b;font-weight:500;">(${ex.unid})</span></td>`;
+        ex.vals.forEach((v, idx) => {
+          const cls = [classificarValor(ex, v), idx === lastIdx ? "latest-col" : ""].join(" ").trim();
+          html += `<td class="${cls}">${fmtNum(v, ex.dec)}</td>`;
+        });
+        html += `<td class="ref-col">${ex.ref}</td></tr>`;
+      });
+
+      if (!filtered.length) {
+        html += `<tr><td colspan="${datas.length + 2}" style="padding:18px;color:#64748b;">Nenhum exame encontrado para este filtro.</td></tr>`;
+      }
+      html += `</tbody>`;
+      document.getElementById("tabela-exames").innerHTML = html;
+    }
+
+    function renderImagemSabin() {
+      document.getElementById("sabin-bars").innerHTML = RELATORIO_DADOS.sabin.map(s => `
+        <div>
+          <div class="bar-item-top">
+            <strong>${s.nome}</strong>
+            <span><strong>${fmtNum(s.val)} ${s.unid}</strong> • ${s.nota}</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill ${s.status}" style="width:${s.pct}%;"></div></div>
+          <div class="bar-ref">Referência: ${s.ref}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("ultrassom-box").innerHTML = RELATORIO_DADOS.ultrassons.map(u => `
+        <div style="margin-bottom:14px;padding:12px;background:#f8fafc;border-radius:12px;border-left:4px solid #0284c7;">
+          <div style="font-weight:700;color:#0c4a6e;font-size:0.9rem;margin-bottom:6px;">${u.titulo}</div>
+          <ul style="padding-left:18px;font-size:0.84rem;display:flex;flex-direction:column;gap:4px;">
+            ${u.itens.map(i => `<li>${i}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+
+      const ctRows = RELATORIO_DADOS.cardioTireoide.map(r => `
+        <tr><td><strong>${r.exame}</strong></td><td>${r.res}</td><td>${r.ref}</td><td>${r.obs}</td></tr>
+      `).join("");
+      document.getElementById("cardio-tireoide-box").innerHTML = `
+        <table class="mini-table">
+          <thead><tr><th>Exame</th><th>Resultado</th><th>Ref.</th><th>Nota</th></tr></thead>
+          <tbody>${ctRows}</tbody>
+        </table>
+      `;
+
+      const srRows = RELATORIO_DADOS.sorologiasUrina.map(r => `
+        <tr><td><strong>${r.exame}</strong></td><td>${r.res}</td><td>${r.obs}</td></tr>
+      `).join("");
+      document.getElementById("sorologias-box").innerHTML = `
+        <table class="mini-table">
+          <thead><tr><th>Exame</th><th>Resultado</th><th>Observação</th></tr></thead>
+          <tbody>${srRows}</tbody>
+        </table>
+      `;
+    }
+
+    /* ================= CHECKLIST (LOCALSTORAGE SEGURO) ================= */
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(RELATORIO_DADOS.checklistPadrao));
+    }
+
+    function saveChecklist(items) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+    }
+
+    function renderChecklist() {
+      const items = loadChecklist();
+      const labelMap = { alta: "Prioridade alta", media: "Acompanhar", ok: "Rotina" };
+      document.getElementById("checklist-container").innerHTML = items.map((item, idx) => `
+        <label class="check-item ${item.done ? 'done' : ''}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck(${idx})" />
+          <span class="check-text">${item.texto}</span>
+          <span class="check-tag ${item.prio}">${labelMap[item.prio] || "Item"}</span>
+        </label>
+      `).join("");
+    }
+
+    function toggleCheck(idx) {
+      const items = loadChecklist();
+      if (!items[idx]) return;
+      items[idx].done = !items[idx].done;
+      saveChecklist(items);
+      renderChecklist();
+    }
+
+    function adicionarItemCheck() {
+      const inp = document.getElementById("novoItemCheck");
+      const texto = (inp.value || "").trim();
+      if (!texto) return;
+      const items = loadChecklist();
+      items.push({ id: "u_" + Date.now(), texto, prio: "media", done: false });
+      saveChecklist(items);
+      inp.value = "";
+      renderChecklist();
+      showToast("Item adicionado ao checklist!");
+    }
+
+    function resetarChecklist() {
+      const def = JSON.parse(JSON.stringify(RELATORIO_DADOS.checklistPadrao));
+      saveChecklist(def);
+      renderChecklist();
+      showToast("Checklist restaurado.");
+    }
+
+    function copiarChecklist() {
+      const items = loadChecklist();
+      const txt = "📋 *Pauta para a próxima avaliação – " + RELATORIO_DADOS.paciente.nomeExibicao + "*\n\n" +
+        items.map(i => `${i.done ? "✅" : "⬜"} ${i.texto}`).join("\n");
+      copiarTextoSeguro(txt, "Pauta copiada!");
+    }
+
+    function copiarWhatsApp() {
+      const txt = [
+        `📋 *Resumo de Exames – ${RELATORIO_DADOS.paciente.nomeExibicao}*`,
+        `_(Atualizado em ${RELATORIO_DADOS.paciente.ultimaAtualizacao})_`,
+        ``,
+        `✅ *Função Renal (19/12):*`,
+        `• Ureia: 141 ➔ *128 mg/dL* _(era 275 em 26/11)_`,
+        `• Creatinina: 5,07 ➔ *4,25 mg/dL* _(eTFG 14 mL/min)_`,
+        `• Potássio: 5,2 ➔ *4,9 mmol/L* _(normalizado)_`,
+        `• Fósforo: 7,4 ➔ *5,9 mg/dL* _(em queda)_`,
+        `• Sódio: *136 mmol/L* _(normal)_`,
+        ``,
+        `⚠️ *Pontos de Atenção:*`,
+        `• Cálcio: 9,2 ➔ *8,0 mg/dL* _(baixo — ref. 8,8 a 10,0)_`,
+        `• Hemoglobina: 10,5 ➔ *10,2 g/dL* _(anemia leve; eritroblastos 0,12)_`,
+        `• Sabin (12/12): Vit D *44*, PTH *99,6*, Ferritina *227*, Saturação transferrina *12%* (baixa)`,
+        `• Troponina I: 27,6 (11/12) ➔ *33,6 ng/L* (12/12)`,
+        `• Hepatite B (Anti-HBs): *2,0 UI/L* _(avaliar vacina/reforço)_`,
+        `• Confirmar via original da urocultura de 05/12`,
+        ``,
+        `✅ *Plaquetas:* 211 ➔ *244 mil/µL* _(normal)_`
+      ].join("\n");
+      copiarTextoSeguro(txt, "Resumo copiado para colar no WhatsApp!");
+    }
+
+    /* ================= IMPRESSÃO & EXPORTAÇÃO PDF VETORIAL ================= */
+    function imprimirPagina() {
+      try {
+        window.print();
+      } catch (e) {
+        showToast("Use o botão 'Baixar PDF' se a impressão estiver bloqueada.");
+      }
+    }
+
+    function renderOffscreenChartDataUrl(cfg, width, height) {
+      return new Promise(resolve => {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.position = "fixed";
+        canvas.style.left = "-9999px";
+        document.body.appendChild(canvas);
+
+        const cloneOpts = JSON.parse(JSON.stringify(cfg.options || {}));
+        cloneOpts.responsive = false;
+        cloneOpts.animation = false;
+        cloneOpts.devicePixelRatio = 1;
+
+        const instance = new Chart(canvas.getContext("2d"), {
+          type: cfg.type,
+          data: cfg.data,
+          options: cloneOpts
+        });
+
+        const imgData = canvas.toDataURL("image/png", 1.0);
+        instance.destroy();
+        document.body.removeChild(canvas);
+        resolve(imgData);
+      });
+    }
+
+    async function gerarPDF() {
+      const btn = document.getElementById("btn-gerar-pdf");
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("Biblioteca de PDF indisponível (verifique a internet).");
+        return;
+      }
+
+      const oldLabel = btn.textContent;
+      btn.textContent = "⏳ Gerando PDF...";
+      btn.disabled = true;
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+        const pageW = 210;
+
+        // Página 1 — Capa + Status Cards + Destaques
+        doc.setFillColor(15, 41, 66);
+        doc.rect(0, 0, pageW, 38, "F");
+        doc.setFillColor(16, 185, 129);
+        doc.rect(0, 36, pageW, 3, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.text("Painel de Saúde – " + RELATORIO_DADOS.paciente.nomeExibicao, 14, 16);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.text(RELATORIO_DADOS.paciente.perfil, 14, 23);
+        doc.text("Série consolidada: " + RELATORIO_DADOS.paciente.periodo + " | Atualizado em " + RELATORIO_DADOS.paciente.ultimaAtualizacao, 14, 30);
+
+        // Cartões 3x2
+        const colors = { good: [16,185,129], warn: [245,158,11], alert: [225,29,72], info: [79,70,229] };
+        const bgColors = { good: [240,253,244], warn: [255,251,235], alert: [255,241,242], info: [238,242,255] };
+        RELATORIO_DADOS.kpis.forEach((k, i) => {
+          const col = i % 3;
+          const row = Math.floor(i / 3);
+          const x = 14 + col * 62;
+          const y = 47 + row * 28;
+          const rgb = colors[k.status] || colors.info;
+          const bg = bgColors[k.status] || bgColors.info;
+          doc.setFillColor(...bg);
+          doc.setDrawColor(226, 232, 240);
+          doc.roundedRect(x, y, 58, 24, 3, 3, "FD");
+          doc.setFillColor(...rgb);
+          doc.rect(x, y, 58, 2.5, "F");
+          doc.setTextColor(71, 85, 105);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(7.5);
+          doc.text(k.titulo.toUpperCase(), x + 3, y + 7);
+          doc.setTextColor(15, 23, 42);
+          doc.setFontSize(12.5);
+          doc.text(k.valor + " " + k.unidade, x + 3, y + 14.5);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.8);
+          doc.setTextColor(71, 85, 105);
+          const lines = doc.splitTextToSize(k.tag + " • " + k.meta, 52);
+          doc.text(lines.slice(0, 2), x + 3, y + 19.5);
+        });
+
+        doc.setTextColor(15, 41, 66);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("Destaques Clínicos Atuais", 14, 114);
+        doc.autoTable({
+          startY: 118,
+          theme: "grid",
+          head: [["Resumo"]],
+          body: RELATORIO_DADOS.destaques.map(d => [d.texto.replace(/<[^>]+>/g, "")]),
+          styles: { fontSize: 8.5, cellPadding: 3, textColor: [15, 23, 42] },
+          headStyles: { fillColor: [15, 118, 110] },
+          margin: { left: 14, right: 14 }
+        });
+
+        let curY = doc.lastAutoTable.finalY + 8;
+        doc.setTextColor(15, 41, 66);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("Linha do Tempo", 14, curY);
+        doc.autoTable({
+          startY: curY + 4,
+          theme: "striped",
+          head: [["Data", "Marcos Principais"]],
+          body: RELATORIO_DADOS.timeline.map(t => [t.data, t.texto]),
+          columnStyles: { 0: { cellWidth: 28, fontStyle: "bold" } },
+          styles: { fontSize: 8.2, cellPadding: 2.8 },
+          headStyles: { fillColor: [67, 56, 202] },
+          margin: { left: 14, right: 14 }
+        });
+
+        // Página 2 — 4 Gráficos nítidos (sempre em todo período)
+        doc.addPage("a4", "portrait");
+        doc.setFillColor(67, 56, 202);
+        doc.rect(0, 0, pageW, 18, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(13);
+        doc.text("Gráficos de Evolução (26/11 a 19/12/2026)", 14, 12);
+
+        if (typeof Chart !== "undefined") {
+          const cfgs = buildChartConfigs(0, RELATORIO_DADOS.datas.length);
+          const pairs = [
+            ["Ureia & Creatinina", cfgs.renal, 28],
+            ["Fósforo & Cálcio", cfgs.minerais, 93],
+            ["Hemoglobina & Plaquetas", cfgs.hemo, 158],
+            ["Paratormônio (PTH Intacto)", cfgs.pth, 223]
+          ];
+          for (const [title, cfg, yPos] of pairs) {
+            doc.setTextColor(15, 41, 66);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10);
+            doc.text(title, 14, yPos);
+            const img = await renderOffscreenChartDataUrl(cfg, 880, 270);
+            doc.addImage(img, "PNG", 14, yPos + 3, 182, 55);
+          }
+        }
+
+        // Página 3 — Tabela completa em PAISAGEM (landscape)
+        doc.addPage("a4", "landscape");
+        doc.setFillColor(15, 118, 110);
+        doc.rect(0, 0, 297, 16, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("Tabela Completa de Exames (26/11 a 19/12/2026)", 12, 11);
+
+        const head = [["Exame", ...RELATORIO_DADOS.datas, "Referência"]];
+        const body = RELATORIO_DADOS.exames.map(ex => [
+          `${ex.nome} (${ex.unid})`,
+          ...ex.vals.map(v => fmtNum(v, ex.dec)),
+          ex.ref
+        ]);
+        doc.autoTable({
+          startY: 22,
+          head,
+          body,
+          theme: "grid",
+          styles: { fontSize: 7.5, cellPadding: 2.2, halign: "center" },
+          columnStyles: { 0: { halign: "left", cellWidth: 42, fontStyle: "bold" } },
+          headStyles: { fillColor: [15, 41, 66], textColor: 255 },
+          margin: { left: 10, right: 10 },
+          didParseCell: data => {
+            if (data.section === "body" && data.column.index >= 1 && data.column.index <= RELATORIO_DADOS.datas.length) {
+              const ex = RELATORIO_DADOS.exames[data.row.index];
+              const v = ex.vals[data.column.index - 1];
+              if (v !== null && v !== undefined) {
+                if (v < ex.min) data.cell.styles.fillColor = [239, 246, 255];
+                else if (v > ex.max) data.cell.styles.fillColor = [255, 241, 242];
+                else data.cell.styles.fillColor = [236, 253, 245];
+              }
+            }
+          }
+        });
+
+        // Página 4 — Sabin, Imagem, Troponina, Sorologias e Checklist
+        doc.addPage("a4", "portrait");
+        doc.setFillColor(126, 34, 206);
+        doc.rect(0, 0, pageW, 18, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(13);
+        doc.text("Sabin, Ultrassonografias, Outros Exames & Checklist", 14, 12);
+
+        doc.autoTable({
+          startY: 24,
+          head: [["Sabin (12/12/2026)", "Resultado", "Referência", "Nota"]],
+          body: RELATORIO_DADOS.sabin.map(s => [s.nome, `${fmtNum(s.val)} ${s.unid}`, s.ref, s.nota]),
+          styles: { fontSize: 8, cellPadding: 2.5 },
+          headStyles: { fillColor: [126, 34, 206] },
+          margin: { left: 14, right: 14 }
+        });
+
+        doc.autoTable({
+          startY: doc.lastAutoTable.finalY + 6,
+          head: [["Ultrassonografia", "Principais Achados"]],
+          body: RELATORIO_DADOS.ultrassons.map(u => [u.titulo, u.itens.map(i => i.replace(/<[^>]+>/g, "")).join(" | ")]),
+          columnStyles: { 0: { cellWidth: 55, fontStyle: "bold" } },
+          styles: { fontSize: 7.8, cellPadding: 2.5 },
+          headStyles: { fillColor: [3, 105, 161] },
+          margin: { left: 14, right: 14 }
+        });
+
+        doc.autoTable({
+          startY: doc.lastAutoTable.finalY + 6,
+          head: [["Exame Complementar", "Resultado", "Observação"]],
+          body: [
+            ...RELATORIO_DADOS.cardioTireoide.map(r => [r.exame, `${r.res} (${r.ref})`, r.obs]),
+            ...RELATORIO_DADOS.sorologiasUrina.map(r => [r.exame, r.res, r.obs])
+          ],
+          styles: { fontSize: 7.6, cellPadding: 2.2 },
+          headStyles: { fillColor: [190, 18, 60] },
+          margin: { left: 14, right: 14 }
+        });
+
+        const chk = loadChecklist();
+        doc.autoTable({
+          startY: doc.lastAutoTable.finalY + 6,
+          head: [["Status", "Checklist para a Próxima Avaliação Médica"]],
+          body: chk.map(c => [c.done ? "[X]" : "[ ]", c.texto]),
+          columnStyles: { 0: { cellWidth: 16, halign: "center", fontStyle: "bold" } },
+          styles: { fontSize: 8, cellPadding: 2.4 },
+          headStyles: { fillColor: [180, 83, 9] },
+          margin: { left: 14, right: 14 }
+        });
+
+        // Rodapé em todas as páginas
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= totalPages; i++) {
+          doc.setPage(i);
+          doc.setFontSize(7.5);
+          doc.setTextColor(100, 116, 139);
+          const w = doc.internal.pageSize.getWidth();
+          const h = doc.internal.pageSize.getHeight();
+          doc.text("Painel familiar — não substitui prontuário oficial nem avaliação médica.", 14, h - 6);
+          doc.text(`Página ${i} de ${totalPages}`, w - 28, h - 6);
+        }
+
+        const blob = doc.output("blob");
+        if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
+        currentPdfUrl = URL.createObjectURL(blob);
+
+        document.getElementById("pdfDownloadLink").href = currentPdfUrl;
+        document.getElementById("pdfOpenLink").href = currentPdfUrl;
+        document.getElementById("pdfModal").classList.add("open");
+
+        try {
+          doc.save("painel_saude_seu_neto.pdf");
+        } catch (e) {}
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao gerar PDF: " + (err && err.message ? err.message : "tente novamente."));
+      } finally {
+        btn.textContent = oldLabel;
+        btn.disabled = false;
+      }
+    }
+
+    function fecharModalPdf() {
+      document.getElementById("pdfModal").classList.remove("open");
+    }
+
+    /* ================= NAVEGAÇÃO ================= */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+        if (target === "graficos") renderCharts();
+      });
+    });
+
+    /* ================= INIT ================= */
+    initHeader();
+    renderVisaoGeral();
+    renderTabela();
+    renderImagemSabin();
+    renderChecklist();
+    renderCharts();
+  </script>
+</body>
+</html>
