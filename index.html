@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Painel &amp; Diário de Bordo – Seu Neto</title>
+  <title>Painel de Saúde – Seu Neto</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -14,9 +14,7 @@
   <style>
     :root {
       --navy: #0f2942;
-      --navy-dark: #0a1e30;
       --teal: #0f766e;
-      --teal-soft: #f0fdfa;
       --emerald: #059669;
       --emerald-soft: #ecfdf5;
       --indigo: #4338ca;
@@ -31,135 +29,108 @@
       --sky-soft: #f0f9ff;
       --bg: #f1f5f9;
       --card: #ffffff;
-      --card-subtle: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --border: #e2e8f0;
-      --input-bg: #ffffff;
       --radius: 16px;
       --shadow: 0 4px 18px rgba(15, 41, 66, 0.08);
-      --nav-bg: rgba(241, 245, 249, 0.96);
-    }
-
-    [data-theme="dark"] {
-      --bg: #0b1220;
-      --card: #131c2e;
-      --card-subtle: #19243a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #26334d;
-      --input-bg: #0f172a;
-      --teal-soft: #0d2b2a;
-      --indigo-soft: #1e1b4b;
-      --purple-soft: #2e1065;
-      --amber-soft: #2d1f07;
-      --rose-soft: #311020;
-      --sky-soft: #0c263b;
-      --emerald-soft: #062b20;
-      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --nav-bg: rgba(11, 18, 32, 0.95);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { font-size: 16px; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 84px;
+      padding-bottom: 48px;
     }
 
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
-
-    /* Fixed Disclaimer Top Bar */
-    .notice-bar {
-      background: #0f172a;
-      color: #e2e8f0;
-      font-size: 0.78rem;
-      padding: 7px 14px;
-      text-align: center;
-      line-height: 1.35;
-    }
-    .alarm-bar {
-      background: #9f1239;
-      color: #fff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 8px 14px;
-      text-align: center;
-      line-height: 1.35;
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
-    /* Hero Header */
+    /* Header */
     .hero {
       background: linear-gradient(135deg, #0f2942 0%, #0e5a6d 55%, #059669 100%);
       color: #fff;
-      padding: 22px 0 20px;
+      padding: 26px 0 22px;
       border-bottom: 5px solid #34d399;
-      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.22);
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.2);
     }
     .hero-top {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
+      gap: 16px;
     }
     .hero h1 {
-      font-size: clamp(1.4rem, 3.2vw, 2rem);
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
-    .hero-sub { color: rgba(255,255,255,0.92); font-size: 0.92rem; font-weight: 500; }
-    .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .hero-sub {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
     .badge {
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       color: #fff;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
       backdrop-filter: blur(4px);
     }
-    .badge.highlight { background: #10b981; border-color: #6ee7b7; color: #052e16; font-weight: 700; }
-    .badge.warn { background: #fbbf24; border-color: #fde68a; color: #451a03; font-weight: 700; }
+    .badge.highlight {
+      background: #10b981;
+      border-color: #6ee7b7;
+      color: #052e16;
+    }
 
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
     .btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
       border: none;
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 10px 14px;
-      min-height: 42px;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.14s ease, opacity 0.14s ease;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
       font-family: inherit;
     }
     .btn:hover { transform: translateY(-1px); opacity: 0.94; }
     .btn:active { transform: translateY(0); }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-pdf { background: #fbbf24; color: #0f172a; }
     .btn-wa { background: #22c55e; color: #052e16; }
-    .btn-new { background: #38bdf8; color: #082f49; }
-    .btn-print { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.42); }
+    .btn-print { background: rgba(255, 255, 255, 0.18); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
     .btn-primary { background: var(--teal); color: #fff; }
-    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-sm { padding: 6px 10px; min-height: 34px; font-size: 0.78rem; border-radius: 8px; }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
 
     /* Sticky Tabs */
     .tabs-wrap {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--nav-bg);
+      background: rgba(241, 245, 249, 0.95);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 10px 0;
@@ -167,7 +138,7 @@
     }
     .tabs {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
       padding-bottom: 2px;
@@ -175,153 +146,113 @@
     .tabs::-webkit-scrollbar { display: none; }
     .tab-btn {
       flex: 0 0 auto;
-      background: var(--card);
+      background: #fff;
       border: 1px solid var(--border);
       color: var(--muted);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 9px 14px;
-      min-height: 40px;
+      padding: 9px 15px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.15s ease;
     }
     .tab-btn.active {
       background: var(--navy);
       border-color: var(--navy);
       color: #fff;
-      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.25);
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.22);
     }
 
     .tab-panel { display: none; }
     .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Mobile Bottom Quick Nav */
-    .bottom-nav {
-      display: none;
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
-      padding: 6px 4px env(safe-area-inset-bottom, 6px);
-      justify-content: space-around;
-    }
-    .bnav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 4px 6px;
-      cursor: pointer;
-    }
-    .bnav-btn span.ico { font-size: 1.15rem; }
-    .bnav-btn.active { color: var(--teal); font-weight: 800; }
-    @media (max-width: 760px) {
-      .bottom-nav { display: flex; }
-      body { padding-bottom: 92px; }
-    }
-
-    /* Section Headings */
+    /* Section Headers */
     .section-title {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 1.04rem;
+      gap: 10px;
+      font-size: 1.08rem;
       font-weight: 800;
       padding: 10px 14px;
       border-radius: 12px;
       margin: 0 0 14px;
       border-left: 5px solid var(--navy);
-      background: var(--card);
+      background: #fff;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-    .section-title.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #0f766e; }
-    .section-title.indigo { border-left-color: var(--indigo); background: var(--indigo-soft); color: #4338ca; }
-    .section-title.purple { border-left-color: var(--purple); background: var(--purple-soft); color: #7e22ce; }
-    .section-title.amber { border-left-color: var(--amber); background: var(--amber-soft); color: #b45309; }
-    .section-title.rose { border-left-color: var(--rose); background: var(--rose-soft); color: #be123c; }
-    .section-title.sky { border-left-color: var(--sky); background: var(--sky-soft); color: #0369a1; }
-    [data-theme="dark"] .section-title.teal { color: #5eead4; }
-    [data-theme="dark"] .section-title.indigo { color: #a5b4fc; }
-    [data-theme="dark"] .section-title.purple { color: #d8b4fe; }
-    [data-theme="dark"] .section-title.amber { color: #fcd34d; }
-    [data-theme="dark"] .section-title.rose { color: #fda4af; }
-    [data-theme="dark"] .section-title.sky { color: #7dd3fc; }
+    .section-title.teal { border-left-color: var(--teal); background: #f0fdfa; color: #115e59; }
+    .section-title.indigo { border-left-color: var(--indigo); background: var(--indigo-soft); color: #312e81; }
+    .section-title.purple { border-left-color: var(--purple); background: var(--purple-soft); color: #581c87; }
+    .section-title.amber { border-left-color: var(--amber); background: var(--amber-soft); color: #78350f; }
+    .section-title.rose { border-left-color: var(--rose); background: var(--rose-soft); color: #881337; }
+    .section-title.sky { border-left-color: var(--sky); background: var(--sky-soft); color: #0c4a6e; }
 
-    /* Grids & Cards */
+    /* Cards Grid */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 13px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
     }
     .kpi-card {
       background: var(--card);
       border-radius: var(--radius);
-      padding: 15px;
+      padding: 16px;
       box-shadow: var(--shadow);
       border-top: 5px solid var(--teal);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 6px;
+      gap: 8px;
     }
-    .kpi-card.good { border-top-color: #10b981; }
-    .kpi-card.warn { border-top-color: #f59e0b; }
-    .kpi-card.alert { border-top-color: #e11d48; }
-    .kpi-card.info { border-top-color: #4f46e5; }
-    .kpi-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--text); line-height: 1.15; }
-    .kpi-val small { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
-    .kpi-meta { font-size: 0.78rem; color: var(--muted); }
+    .kpi-card.good { border-top-color: #10b981; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 50%); }
+    .kpi-card.warn { border-top-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 50%); }
+    .kpi-card.alert { border-top-color: #e11d48; background: linear-gradient(180deg, #fff1f2 0%, #ffffff 50%); }
+    .kpi-card.info { border-top-color: #4f46e5; background: linear-gradient(180deg, #eef2ff 0%, #ffffff 50%); }
 
-    .status-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .strip-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
+    .kpi-head {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
-    .strip-box .lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
-    .strip-box .big { font-size: 1.05rem; font-weight: 800; color: var(--text); }
-    .strip-box .sub { font-size: 0.78rem; color: var(--muted); }
-
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
     .pill {
       font-size: 0.7rem;
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
-      display: inline-block;
     }
     .pill.good { background: #d1fae5; color: #065f46; }
     .pill.warn { background: #fef3c7; color: #92400e; }
     .pill.alert { background: #ffe4e6; color: #9f1239; }
     .pill.info { background: #e0e7ff; color: #3730a3; }
 
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .kpi-val small { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .kpi-meta { font-size: 0.8rem; color: var(--muted); }
+
+    /* Two-column boxes */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
     .panel {
       background: var(--card);
       border-radius: var(--radius);
@@ -330,140 +261,63 @@
       margin-bottom: 18px;
     }
 
-    /* Callouts */
-    .callout {
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.87rem;
-      margin-bottom: 14px;
-      border-left: 5px solid var(--amber);
-      background: var(--amber-soft);
-      color: var(--text);
-    }
-    .callout.alert { border-left-color: #e11d48; background: var(--rose-soft); }
-    .callout.info { border-left-color: #0284c7; background: var(--sky-soft); }
-
     /* Timeline */
     .timeline { list-style: none; position: relative; padding-left: 20px; }
-    .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--border); }
-    .timeline li { position: relative; margin-bottom: 13px; font-size: 0.87rem; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: #cbd5e1;
+    }
+    .timeline li {
+      position: relative;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
     .timeline li::before {
-      content: ""; position: absolute; left: -18px; top: 6px; width: 10px; height: 10px;
-      border-radius: 50%; background: var(--teal); border: 2px solid var(--card); box-shadow: 0 0 0 2px #99f6e4;
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--teal);
+      border: 2px solid #fff;
+      box-shadow: 0 0 0 2px #99f6e4;
     }
     .timeline li.warn::before { background: #d97706; box-shadow: 0 0 0 2px #fde68a; }
     .timeline li.alert::before { background: #e11d48; box-shadow: 0 0 0 2px #fecdd3; }
-    .timeline li.purple::before { background: #7e22ce; box-shadow: 0 0 0 2px #e9d5ff; }
     .timeline strong { color: var(--navy); }
-    [data-theme="dark"] .timeline strong { color: #7dd3fc; }
 
-    /* Highlights List */
-    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+    /* Highlights list */
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .clean-list li {
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       padding: 10px 12px;
       border-radius: 10px;
-      background: var(--card-subtle);
-      border-left: 4px solid var(--border);
+      background: #f8fafc;
+      border-left: 4px solid #cbd5e1;
     }
-    .clean-list li.good { border-left-color: #10b981; background: var(--emerald-soft); }
-    .clean-list li.warn { border-left-color: #f59e0b; background: var(--amber-soft); }
-    .clean-list li.alert { border-left-color: #e11d48; background: var(--rose-soft); }
-    .clean-list li.purple { border-left-color: #9333ea; background: var(--purple-soft); }
+    .clean-list li.good { border-left-color: #10b981; background: #f0fdf4; }
+    .clean-list li.warn { border-left-color: #f59e0b; background: #fffbeb; }
+    .clean-list li.alert { border-left-color: #e11d48; background: #fff1f2; }
+    .clean-list li.purple { border-left-color: #9333ea; background: #faf5ff; }
 
-    /* Forms */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .field { display: flex; flex-direction: column; gap: 4px; }
-    .field label { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
-    .field input, .field select, .field textarea {
-      padding: 10px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      background: var(--input-bg);
-      color: var(--text);
-      min-height: 42px;
-    }
-    .field textarea { min-height: 76px; resize: vertical; }
-
-    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px; }
-    .toggle-chip {
-      border: 1px solid var(--border);
-      background: var(--card-subtle);
-      color: var(--text);
-      padding: 7px 11px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      min-height: 36px;
-    }
-    .toggle-chip.sel { background: var(--teal); color: #fff; border-color: var(--teal); }
-    .toggle-chip.alarm.sel { background: #be123c; color: #fff; border-color: #be123c; }
-    .toggle-chip.warn.sel { background: #d97706; color: #fff; border-color: #d97706; }
-
-    .med-check-row {
+    /* Charts */
+    .filter-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-    .med-status-btns { display: flex; gap: 5px; }
-    .m-btn {
-      padding: 5px 9px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .m-btn.active-ok { background: #10b981; color: #052e16; border-color: #059669; }
-    .m-btn.active-rec { background: #e11d48; color: #fff; border-color: #be123c; }
-    .m-btn.active-fal { background: #f59e0b; color: #451a03; border-color: #d97706; }
-
-    .entry-card {
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--teal);
-      border-radius: 12px;
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-    .entry-card.intercorrencia { border-left-color: #e11d48; }
-    .entry-card.visita { border-left-color: #4338ca; }
-    .entry-card.hemodialise { border-left-color: #7e22ce; }
-    .entry-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
       gap: 8px;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 16px;
     }
-    .entry-title { font-weight: 800; font-size: 0.92rem; color: var(--text); }
-    .entry-body { font-size: 0.85rem; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
-
-    /* Filters & Chips */
-    .filter-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 14px; }
     .chip {
       border: 1px solid var(--border);
-      background: var(--card);
+      background: #fff;
       color: var(--muted);
       padding: 6px 12px;
       border-radius: 999px;
@@ -473,140 +327,238 @@
       font-family: inherit;
     }
     .chip.active { background: var(--indigo); color: #fff; border-color: var(--indigo); }
-
-    /* Charts */
-    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 15px; margin-bottom: 18px; }
-    .chart-card { background: var(--card); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
-    .chart-card h3 { font-size: 0.95rem; color: var(--text); margin-bottom: 2px; }
-    .chart-card p { font-size: 0.78rem; color: var(--muted); margin-bottom: 10px; }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .chart-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .chart-card h3 { font-size: 0.96rem; color: var(--navy); margin-bottom: 2px; }
+    .chart-card p { font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
     .chart-box { position: relative; height: 245px; width: 100%; }
 
-    /* Tables */
-    .table-tools { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    /* Table */
+    .table-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
     .search-input {
-      flex: 1 1 220px; padding: 9px 12px; border: 1px solid var(--border);
-      border-radius: 10px; font-size: 0.88rem; font-family: inherit; background: var(--input-bg); color: var(--text);
+      flex: 1 1 220px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      background: #fff;
     }
-    .table-wrap { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 820px; }
-    th, td { padding: 9px 10px; text-align: center; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    thead th { background: var(--navy); color: #fff; font-weight: 700; position: sticky; top: 0; z-index: 2; }
+    .table-wrap {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 820px;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: center;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
     th.sticky-col, td.sticky-col {
-      position: sticky; left: 0; text-align: left; z-index: 3; background: var(--card);
-      border-right: 1px solid var(--border); font-weight: 600; color: var(--text);
+      position: sticky;
+      left: 0;
+      text-align: left;
+      z-index: 3;
+      background: #fff;
+      border-right: 1px solid var(--border);
+      font-weight: 600;
+      color: var(--navy);
     }
-    thead th.sticky-col { background: var(--navy-dark); z-index: 4; color: #fff; }
-    td.ref-col { color: var(--muted); font-size: 0.76rem; background: var(--card-subtle); }
+    thead th.sticky-col { background: #0a1e30; z-index: 4; color: #fff; }
+    td.ref-col { color: var(--muted); font-size: 0.76rem; background: #f8fafc; }
     td.val-low { color: #1d4ed8; background: #eff6ff; font-weight: 700; }
     td.val-high { color: #be123c; background: #fff1f2; font-weight: 700; }
     td.val-warn { color: #b45309; background: #fffbeb; font-weight: 700; }
     td.val-ok { color: #047857; background: #ecfdf5; font-weight: 600; }
-    [data-theme="dark"] td.val-low { color: #93c5fd; background: #172554; }
-    [data-theme="dark"] td.val-high { color: #fda4af; background: #4c0519; }
-    [data-theme="dark"] td.val-warn { color: #fcd34d; background: #451a03; }
-    [data-theme="dark"] td.val-ok { color: #6ee7b7; background: #064e3b; }
     td.latest-col { outline: 2px solid #0ea5e9; outline-offset: -2px; }
 
-    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; min-width: 0; }
-    .mini-table th, .mini-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: normal; vertical-align: top; }
-    .mini-table thead th { background: var(--card-subtle); color: var(--text); position: static; font-weight: 700; }
-
-    /* Sub-tabs */
-    .subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .subtab-btn {
-      padding: 8px 13px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-subtle); color: var(--muted); font-family: inherit; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    /* Progress Bars (Sabin) */
+    .bar-list { display: flex; flex-direction: column; gap: 14px; }
+    .bar-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 5px;
+      gap: 8px;
     }
-    .subtab-btn.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-    .subpanel { display: none; }
-    .subpanel.active { display: block; }
-
-    /* Bars (Sabin) */
-    .bar-list { display: flex; flex-direction: column; gap: 13px; }
-    .bar-item-top { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; gap: 8px; flex-wrap: wrap; }
-    .bar-track { height: 11px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .bar-track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
     .bar-fill { height: 100%; border-radius: 999px; }
     .bar-fill.good { background: linear-gradient(90deg, #10b981, #059669); }
     .bar-fill.warn { background: linear-gradient(90deg, #f59e0b, #d97706); }
     .bar-fill.alert { background: linear-gradient(90deg, #fb7185, #e11d48); }
+    .bar-fill.indigo { background: linear-gradient(90deg, #6366f1, #4338ca); }
     .bar-ref { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
 
     /* Accordion */
     details.accordion {
-      background: var(--sky-soft); border: 1px solid rgba(2,132,199,0.3);
-      border-radius: 12px; padding: 12px 14px; margin-top: 12px;
-    }
-    details.accordion summary { font-weight: 700; color: var(--sky); cursor: pointer; font-size: 0.9rem; }
-    [data-theme="dark"] details.accordion summary { color: #7dd3fc; }
-    details.accordion .acc-body { margin-top: 10px; font-size: 0.86rem; }
-    details.accordion ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
-
-    /* Checklist / Perguntas */
-    .q-card {
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      border-left: 5px solid #94a3b8;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
       border-radius: 12px;
       padding: 12px 14px;
+      margin-top: 12px;
+    }
+    details.accordion summary {
+      font-weight: 700;
+      color: #0369a1;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    details.accordion .acc-body {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #0f172a;
+    }
+    details.accordion ul { padding-left: 18px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Mini Table */
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 0; }
+    .mini-table th, .mini-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; white-space: normal; }
+    .mini-table thead th { background: #f1f5f9; color: var(--navy); position: static; }
+
+    /* Checklist */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
       margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
-    .q-card.alta { border-left-color: #e11d48; }
-    .q-card.media { border-left-color: #f59e0b; }
-    .q-card.respondida { border-left-color: #10b981; background: var(--emerald-soft); }
-    .q-top { display: flex; align-items: flex-start; gap: 10px; }
-    .q-top input[type="checkbox"] { width: 19px; height: 19px; margin-top: 2px; accent-color: var(--emerald); cursor: pointer; flex: 0 0 auto; }
-    .q-text { flex: 1; font-size: 0.89rem; font-weight: 600; }
-    .q-card.respondida .q-text { text-decoration: line-through; opacity: 0.78; }
-    .q-meta {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px;
-      font-size: 0.78rem;
+    .check-item.done { background: #ecfdf5; border-color: #a7f3d0; }
+    .check-item.done .check-text { text-decoration: line-through; color: var(--muted); }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
     }
-    .q-meta input, .q-meta select {
-      padding: 6px 8px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--input-bg); color: var(--text); font-family: inherit; font-size: 0.78rem; width: 100%;
+    .check-text { font-size: 0.89rem; flex: 1; }
+    .check-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #334155;
+      white-space: nowrap;
+    }
+    .check-tag.alta { background: #ffe4e6; color: #9f1239; }
+    .check-tag.media { background: #fef3c7; color: #92400e; }
+    .check-tag.ok { background: #d1fae5; color: #065f46; }
+
+    .add-check-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .add-check-row input {
+      flex: 1 1 240px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
     }
 
+    /* Footer */
     footer {
-      margin-top: 26px;
+      margin-top: 30px;
       text-align: center;
-      font-size: 0.79rem;
+      font-size: 0.78rem;
       color: var(--muted);
       padding: 0 16px;
-      line-height: 1.45;
     }
 
-    /* Modal & Toast */
+    /* Modal PDF & Toast */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.6);
-      display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      background: var(--card); color: var(--text); border-radius: 16px; padding: 22px;
-      max-width: 460px; width: 100%; box-shadow: 0 18px 48px rgba(0,0,0,0.32); text-align: center;
+      background: #fff;
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      text-align: center;
     }
-    .modal-box h3 { margin-bottom: 8px; }
-    .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+    .modal-box h3 { color: var(--navy); margin-bottom: 8px; }
+    .modal-box p { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
     .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 
     .toast {
-      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%);
-      background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 120;
-      text-align: center; max-width: 90vw;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 120;
     }
     .toast.show { opacity: 1; }
 
+    /* Print */
     @media print {
-      body { background: #fff !important; color: #000 !important; padding-bottom: 0; }
-      .tabs-wrap, .bottom-nav, .actions, .table-tools, .filter-row, .no-print { display: none !important; }
-      .tab-panel, .subpanel { display: block !important; page-break-inside: avoid; margin-bottom: 20px; }
-      .hero, .notice-bar, .alarm-bar, .kpi-card, .section-title, td, .pill, .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #fff; padding-bottom: 0; }
+      .tabs-wrap, .actions, .table-tools, .filter-row, .add-check-row, .btn-reset-wrap { display: none !important; }
+      .tab-panel { display: block !important; page-break-inside: avoid; margin-bottom: 22px; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .kpi-card, .section-title, td, .pill, .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .table-wrap { overflow: visible; box-shadow: none; }
       table { min-width: 0; font-size: 0.72rem; }
       th.sticky-col, td.sticky-col { position: static; }
@@ -614,27 +566,18 @@
   </style>
 </head>
 <body>
-  <div class="notice-bar">
-    Diário organizado pela família a partir de relatos dos acompanhantes, do grupo familiar e do Portal de Exames da SES-DF. <strong>Não é prontuário, laudo nem parecer médico.</strong>
-  </div>
-  <div class="alarm-bar">
-    ⚠️ Sinais de alarme — fraqueza intensa, palpitação, falta de ar, dor no peito ou desmaio: chamar a equipe de saúde imediatamente.
-  </div>
-
   <header class="hero">
     <div class="container">
       <div class="hero-top">
         <div>
-          <h1 id="hdr-title">Painel &amp; Diário de Bordo – Seu Neto</h1>
+          <h1 id="hdr-title">Painel de Saúde – Seu Neto</h1>
           <p class="hero-sub" id="hdr-sub"></p>
           <div class="badges" id="hdr-badges"></div>
         </div>
         <div class="actions">
-          <button class="btn btn-new" type="button" onclick="irParaNovoTurno()">+ Novo Turno</button>
           <button class="btn btn-wa" type="button" onclick="copiarWhatsApp()">📋 Resumo WhatsApp</button>
           <button class="btn btn-pdf" type="button" id="btn-gerar-pdf" onclick="gerarPDF()">⬇️ Baixar PDF</button>
           <button class="btn btn-print" type="button" onclick="imprimirPagina()">🖨️ Imprimir</button>
-          <button class="btn btn-print" type="button" id="btn-theme" onclick="toggleTheme()" title="Alternar modo claro/escuro">🌙</button>
         </div>
       </div>
     </div>
@@ -643,13 +586,11 @@
   <nav class="tabs-wrap">
     <div class="container">
       <div class="tabs" id="tabs">
-        <button class="tab-btn active" type="button" data-tab="visao">🏠 Visão Geral</button>
-        <button class="tab-btn" type="button" data-tab="diario">📝 Diário de Turno</button>
-        <button class="tab-btn" type="button" data-tab="graficos">📈 Gráficos &amp; Vitais</button>
-        <button class="tab-btn" type="button" data-tab="tabela">📋 Exames</button>
-        <button class="tab-btn" type="button" data-tab="meds">💊 Medicações &amp; HD</button>
-        <button class="tab-btn" type="button" data-tab="imagem">🩺 Imagem &amp; Sabin</button>
-        <button class="tab-btn" type="button" data-tab="checklist">✅ Perguntas</button>
+        <button class="tab-btn active" type="button" data-tab="visao">📊 Visão Geral</button>
+        <button class="tab-btn" type="button" data-tab="graficos">📈 Gráficos</button>
+        <button class="tab-btn" type="button" data-tab="tabela">📋 Tabela Completa</button>
+        <button class="tab-btn" type="button" data-tab="imagem">🧪 Imagem &amp; Sabin</button>
+        <button class="tab-btn" type="button" data-tab="checklist">✅ Checklist</button>
       </div>
     </div>
   </nav>
@@ -657,200 +598,25 @@
   <main class="container">
     <!-- TAB 1: VISÃO GERAL -->
     <section id="tab-visao" class="tab-panel active">
-      <div class="status-strip" id="status-strip"></div>
-
-      <h2 class="section-title teal">Indicadores-chave (últimos exames: <span id="ultima-data-lbl"></span> • relatos até <span id="ultimo-relato-lbl"></span>)</h2>
+      <h2 class="section-title teal">Como está o quadro hoje (última coleta: <span id="ultima-data-lbl"></span>)</h2>
       <div class="cards-grid" id="kpi-grid"></div>
 
       <div class="two-col">
         <div class="panel">
-          <h2 class="section-title indigo">Destaques Clínicos &amp; Pontos de Atenção</h2>
+          <h2 class="section-title indigo">Destaques Clínicos Atuais</h2>
           <ul class="clean-list" id="destaques-list"></ul>
         </div>
         <div class="panel">
-          <h2 class="section-title sky">Linha do Tempo Integrada (2021 – 20/12/2026)</h2>
+          <h2 class="section-title sky">Linha do Tempo Resumida</h2>
           <ul class="timeline" id="timeline-list"></ul>
         </div>
       </div>
-
-      <div class="panel">
-        <h2 class="section-title amber">Organização Rápida da Escala (Referência)</h2>
-        <p style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
-          Turnos padrão: <strong>Manhã</strong> 08h às 13h/14h (prioritário) • <strong>Tarde</strong> 13h/14h às 20h (prioritário) • <strong>Noite</strong> 20h às 08h (opcional). A escala oficial editável fica na planilha compartilhada no grupo da família.
-        </p>
-        <div class="chip-group" id="acompanhantes-chips"></div>
-      </div>
     </section>
 
-    <!-- TAB 2: DIÁRIO DE TURNO -->
-    <section id="tab-diario" class="tab-panel">
-      <div class="panel no-print">
-        <h2 class="section-title teal">+ Novo Registro de Turno (Toque Rápido)</h2>
-        <div class="callout info" style="margin-bottom:12px;">
-          <strong>Dica de segurança:</strong> registre o que foi <strong>presenciado</strong> e confirme condutas com a enfermagem ou equipe médica — o Seu Neto já deu relatos divergentes sobre remédios, água e sintomas.
-        </div>
-        <form id="formTurno" onsubmit="salvarRegistroTurno(event)">
-          <div class="form-grid">
-            <div class="field"><label for="dtData">Data</label><input type="date" id="dtData" required /></div>
-            <div class="field"><label for="dtHora">Hora</label><input type="time" id="dtHora" required /></div>
-            <div class="field"><label for="dtTurno">Turno</label>
-              <select id="dtTurno">
-                <option value="Manhã (08h–14h)">Manhã (08h–14h)</option>
-                <option value="Tarde (14h–20h)">Tarde (14h–20h)</option>
-                <option value="Noite (20h–08h)">Noite (20h–08h • opcional)</option>
-              </select>
-            </div>
-            <div class="field"><label for="dtAcomp">Acompanhante</label><select id="dtAcomp"></select></div>
-            <div class="field"><label for="dtPassagem">Passou / Recebeu plantão</label><input type="text" id="dtPassagem" placeholder="Ex.: rendeu Sidney / passou p/ Patrícia" /></div>
-            <div class="field"><label for="dtTipo">Tipo de evento</label>
-              <select id="dtTipo">
-                <option value="Evolução normal">Evolução normal</option>
-                <option value="Visita médica">Visita médica</option>
-                <option value="Enfermagem">Enfermagem</option>
-                <option value="Hemodiálise">Hemodiálise</option>
-                <option value="Exame/Coleta">Exame/Coleta</option>
-                <option value="Medicação">Medicação</option>
-                <option value="Alimentação">Alimentação</option>
-                <option value="Intercorrência">Intercorrência</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field" style="margin-bottom:10px;">
-            <label>Nível de alerta / consciência</label>
-            <div class="chip-group" data-single="alerta" id="grp-alerta">
-              <button type="button" class="toggle-chip sel" data-val="Lúcido">Lúcido</button>
-              <button type="button" class="toggle-chip warn" data-val="Sonolento">Sonolento</button>
-              <button type="button" class="toggle-chip alarm" data-val="Confuso">Confuso</button>
-              <button type="button" class="toggle-chip warn" data-val="Agitado / teimoso">Agitado / teimoso</button>
-            </div>
-          </div>
-
-          <div class="field" style="margin-bottom:10px;">
-            <label>Sintomas / queixas observadas (pode marcar vários)</label>
-            <div class="chip-group" data-multi="sintomas" id="grp-sintomas">
-              <button type="button" class="toggle-chip" data-val="Nenhum">Nenhum</button>
-              <button type="button" class="toggle-chip warn" data-val="Tremores / espasmos leves">Tremores leves</button>
-              <button type="button" class="toggle-chip alarm" data-val="Tremores fortes / derrubou objeto">Tremores fortes</button>
-              <button type="button" class="toggle-chip warn" data-val="Dor nos pés / pernas">Dor pés/pernas</button>
-              <button type="button" class="toggle-chip warn" data-val="Dor de cabeça">Dor de cabeça</button>
-              <button type="button" class="toggle-chip warn" data-val="Tontura / quase queda">Tontura / quase queda</button>
-              <button type="button" class="toggle-chip warn" data-val="Náusea / vômito">Náusea / vômito</button>
-              <button type="button" class="toggle-chip warn" data-val="Engasgo / baba">Engasgo / baba</button>
-              <button type="button" class="toggle-chip alarm" data-val="Dor / ardência no peito">⚠️ Dor/ardência peito</button>
-              <button type="button" class="toggle-chip alarm" data-val="Falta de ar">⚠️ Falta de ar</button>
-              <button type="button" class="toggle-chip alarm" data-val="Palpitação">⚠️ Palpitação</button>
-              <button type="button" class="toggle-chip alarm" data-val="Fraqueza intensa / desmaio">⚠️ Fraqueza intensa/desmaio</button>
-              <button type="button" class="toggle-chip warn" data-val="Câimbra / coceira">Câimbra / coceira</button>
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <div class="field"><label for="dtEdema">Inchaço / Edema</label>
-              <select id="dtEdema">
-                <option value="Ausente">Ausente</option>
-                <option value="Leve (pé D)">Leve (pé direito)</option>
-                <option value="Leve (pé E)">Leve (pé esquerdo)</option>
-                <option value="Moderado (ambos)">Moderado (ambos os pés)</option>
-                <option value="Piora / avisar equipe">Piora (avisar equipe)</option>
-              </select>
-            </div>
-            <div class="field"><label for="dtAlim">Alimentação aceita</label>
-              <select id="dtAlim">
-                <option value="Comeu bem / quase tudo">Comeu bem / quase tudo</option>
-                <option value="Parcial">Parcial</option>
-                <option value="Recusou / fastio">Recusou / fastio</option>
-                <option value="Em jejum">Em jejum</option>
-                <option value="Não informado">Não informado</option>
-              </select>
-            </div>
-            <div class="field"><label for="dtAgua">Água/líquidos no dia (mL)</label><input type="text" id="dtAgua" placeholder="Ex.: 400 mL (confirmar meta)" /></div>
-            <div class="field"><label for="dtUrina">Diurese (xixi)</label><input type="text" id="dtUrina" placeholder="Ex.: 2x volume moderado" /></div>
-            <div class="field"><label for="dtEvac">Evacuação (conferir cor)</label>
-              <select id="dtEvac">
-                <option value="Não evacuou no turno">Não evacuou no turno</option>
-                <option value="Normal">Normal</option>
-                <option value="Escura / suspeita">Escura (avisar equipe)</option>
-                <option value="Com sangue">⚠️ Com sangue (avisar equipe)</option>
-                <option value="Diarreia / constipação">Diarreia / constipação</option>
-                <option value="Não observado">Não observado</option>
-              </select>
-            </div>
-            <div class="field"><label for="dtCateter">Cateter / acesso venoso</label>
-              <select id="dtCateter">
-                <option value="Curativo firme, sem sinal de inchaço">Curativo firme, normal</option>
-                <option value="Curativo soltando / trocado">Curativo soltando / trocado</option>
-                <option value="Inchaço / vermelhidão acesso periférico">⚠️ Inchaço/vermelhidão no acesso</option>
-                <option value="Fluxo HD reduzido">Fluxo HD reduzido</option>
-                <option value="Não observado">Não observado</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-grid">
-            <div class="field"><label for="dtPA">PA (ex.: 12x8)</label><input type="text" id="dtPA" placeholder="Ex.: 12x8" /></div>
-            <div class="field"><label for="dtGlic">Glicemia (mg/dL)</label><input type="number" id="dtGlic" placeholder="Ex.: 118" /></div>
-            <div class="field"><label for="dtSpO2">SpO₂ (%)</label><input type="number" id="dtSpO2" placeholder="Ex.: 95" /></div>
-            <div class="field"><label for="dtPeso">Peso (kg)</label><input type="number" step="0.1" id="dtPeso" placeholder="Ex.: 83.0" /></div>
-            <div class="field"><label for="dtHD">Hemodiálise no turno?</label>
-              <select id="dtHD">
-                <option value="Não">Não</option>
-                <option value="Sim – agendada">Sim – agendada</option>
-                <option value="Sim – realizada (sem reação)">Sim – realizada (sem reação)</option>
-                <option value="Sim – realizada (com intercorrência)">Sim – com intercorrência</option>
-                <option value="Adiada / remarcada">Adiada / remarcada</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field" style="margin-bottom:10px;">
-            <label>Medicações presenciadas neste turno <span style="font-weight:500;">(Addera D3: apenas sábado • Não duplicar cálcio da gaveta!)</span></label>
-            <div id="med-quick-checks" style="display:flex;flex-direction:column;gap:6px;"></div>
-          </div>
-
-          <div class="field" style="margin-bottom:12px;">
-            <label for="dtObs">Equipe médica / falas / condutas / observações curtas (opcional)</label>
-            <textarea id="dtObs" placeholder="Ex.: Dra. Fernanda / Dr. Eduardo / Dr. Vitor passou. Pediu exame X. Foto de receita arquivada no celular de..."></textarea>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="submit" class="btn btn-primary">💾 Salvar Registro do Turno</button>
-            <button type="button" class="btn btn-wa" onclick="copiarUltimoPlantao()">📲 Copiar Passagem de Plantão</button>
-            <button type="button" class="btn btn-outline" onclick="exportarJSON()">⬇️ Backup JSON</button>
-            <label class="btn btn-outline" style="cursor:pointer;">
-              ⬆️ Importar JSON
-              <input type="file" accept="application/json" style="display:none;" onchange="importarJSON(event)" />
-            </label>
-            <button type="button" class="btn btn-outline" onclick="exportarCSV()">📊 Exportar CSV</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="panel">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-          <h2 class="section-title indigo" style="margin:0;flex:1 1 240px;">Histórico de Turnos Registrados</h2>
-          <div class="filter-row no-print" style="margin:0;">
-            <select id="filtroTurnoTipo" class="search-input" style="flex:0 1 180px;padding:7px 10px;" onchange="renderDiario()">
-              <option value="todos">Todos os tipos</option>
-              <option value="Evolução normal">Evolução normal</option>
-              <option value="Visita médica">Visita médica</option>
-              <option value="Hemodiálise">Hemodiálise</option>
-              <option value="Medicação">Medicação</option>
-              <option value="Intercorrência">Intercorrência</option>
-            </select>
-            <select id="filtroTurnoAcomp" class="search-input" style="flex:0 1 160px;padding:7px 10px;" onchange="renderDiario()">
-              <option value="todos">Todos acompanhantes</option>
-            </select>
-          </div>
-        </div>
-        <div id="diario-lista"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: GRÁFICOS & SINAIS VITAIS -->
+    <!-- TAB 2: GRÁFICOS -->
     <section id="tab-graficos" class="tab-panel">
-      <h2 class="section-title indigo">Evolução Laboratorial (Chart.js)</h2>
-      <div class="filter-row no-print">
+      <h2 class="section-title indigo">Evolução Visual dos Principais Marcadores</h2>
+      <div class="filter-row">
         <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Período:</span>
         <button class="chip active" type="button" data-range="all" onclick="mudarPeriodo('all')">Todo período (26/11 – 19/12)</button>
         <button class="chip" type="button" data-range="dez" onclick="mudarPeriodo('dez')">Dezembro (01/12 – 19/12)</button>
@@ -859,64 +625,31 @@
       <div class="charts-grid">
         <div class="chart-card">
           <h3>Ureia &amp; Creatinina</h3>
-          <p>Marcadores de função renal (26/11 a 19/12)</p>
+          <p>Toxinas renais (queda indica boa depuração pelas sessões de diálise)</p>
           <div class="chart-box"><canvas id="chartRenal"></canvas></div>
         </div>
         <div class="chart-card">
           <h3>Fósforo &amp; Cálcio</h3>
-          <p>Ref.: Cálcio 8,8–10,0 | Fósforo 2,3–4,7 mg/dL</p>
+          <p>Equilíbrio mineral (Cálcio ref.: 8,8–10,0 | Fósforo ref.: 2,3–4,7 mg/dL)</p>
           <div class="chart-box"><canvas id="chartMinerais"></canvas></div>
         </div>
         <div class="chart-card">
           <h3>Hemoglobina &amp; Plaquetas</h3>
-          <p>Acompanhar tendência da anemia e plaquetas em alta</p>
+          <p>Anemia leve em atenção e recuperação consistente das plaquetas</p>
           <div class="chart-box"><canvas id="chartHemo"></canvas></div>
         </div>
         <div class="chart-card">
           <h3>Paratormônio (PTH Intacto)</h3>
-          <p>Série SES-DF (28/11, 05/12) e Sabin (12/12)</p>
+          <p>Queda expressiva após reposição de Vitamina D (SES-DF e Sabin)</p>
           <div class="chart-box"><canvas id="chartPth"></canvas></div>
-        </div>
-      </div>
-
-      <h2 class="section-title rose">Sinais Vitais, Glicemia &amp; Peso (WhatsApp + Novos Registros)</h2>
-      <div class="charts-grid">
-        <div class="chart-card">
-          <h3>Glicemia Capilar (mg/dL)</h3>
-          <p>Inclui crise pré-internação de 18/11 (28 mg/dL) até 20/12 (128 mg/dL)</p>
-          <div class="chart-box"><canvas id="chartGlicemia"></canvas></div>
-        </div>
-        <div class="chart-card">
-          <h3>Pressão Arterial (Sistólica / Diastólica)</h3>
-          <p>Registros informados no grupo (04/12 "9x11" marcado para conferência)</p>
-          <div class="chart-box"><canvas id="chartPA"></canvas></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-          <h3 style="font-size:0.98rem;">Tabela de Sinais Vitais, SpO₂ &amp; Peso</h3>
-          <span class="pill warn">Faixas de alerta: Glic &lt;70 ou &gt;180 • PA &lt;9x6 ou ≥14x9 • SpO₂ &lt;94%</span>
-        </div>
-        <form id="formVital" class="form-grid no-print" onsubmit="salvarVital(event)" style="margin-bottom:14px;padding:10px;background:var(--card-subtle);border-radius:12px;">
-          <div class="field"><label>Data</label><input type="text" id="vData" placeholder="Ex.: 21/12" required /></div>
-          <div class="field"><label>Hora</label><input type="text" id="vHora" placeholder="Ex.: 08:30" /></div>
-          <div class="field"><label>PA (ex.: 12x8)</label><input type="text" id="vPA" placeholder="12x8" /></div>
-          <div class="field"><label>Glicemia (mg/dL)</label><input type="number" id="vGlic" placeholder="110" /></div>
-          <div class="field"><label>Peso (kg)</label><input type="number" step="0.1" id="vPeso" placeholder="83.0" /></div>
-          <div class="field"><label>SpO₂ / FC / Obs</label><input type="text" id="vObs" placeholder="SpO₂ 96%" /></div>
-          <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm" style="min-height:42px;">+ Lançar</button></div>
-        </form>
-        <div class="table-wrap" style="box-shadow:none;">
-          <table class="mini-table" id="tabela-vitais"></table>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: TABELA DE EXAMES -->
+    <!-- TAB 3: TABELA COMPLETA -->
     <section id="tab-tabela" class="tab-panel">
-      <h2 class="section-title teal">Série Laboratorial Consolidada – Portal SES-DF (26/11 a 19/12/2026)</h2>
-      <div class="table-tools no-print">
+      <h2 class="section-title teal">Série Laboratorial Consolidada (26/11 a 19/12/2026)</h2>
+      <div class="table-tools">
         <input class="search-input" type="search" id="buscaExame" placeholder="Buscar exame (ex.: ureia, fósforo, potássio, plaquetas)..." oninput="renderTabela()" />
         <div class="filter-row" style="margin-bottom:0;">
           <button class="chip active" type="button" data-cat="todos" onclick="mudarCategoria('todos')">Todos</button>
@@ -929,120 +662,28 @@
       <div class="table-wrap">
         <table id="tabela-exames"></table>
       </div>
-      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:18px;">
-        Legenda visual: <span class="pill good">Normal</span> <span class="pill warn">Atenção leve</span> <span class="pill alert">Acima da ref.</span> <span class="pill info">Abaixo da ref.</span> — Última coluna destacada em azul (19/12/2026). Nota: em 19/12 houve registro de eritroblastos em 0,12 x10³/µL (ref. 0,00).
+      <p style="font-size:0.78rem;color:var(--muted);margin-top:8px;">
+        Legenda visual: <span class="pill good">Normal</span> <span class="pill warn">Atenção leve</span> <span class="pill alert">Acima da ref.</span> <span class="pill info">Abaixo da ref.</span> — Última coluna destacada em azul (19/12/2026).
       </p>
-
-      <div class="panel">
-        <h2 class="section-title amber">Pedidos Sem Resultado / Coletas Não Realizadas / Laudos Pendentes</h2>
-        <div id="pendentes-box"></div>
-      </div>
     </section>
 
-    <!-- TAB 5: MEDICAÇÕES, DIETA & HEMODIÁLISE -->
-    <section id="tab-meds" class="tab-panel">
-      <div class="subtabs no-print">
-        <button class="subtab-btn active" type="button" data-sub="med-atual" onclick="mudarSubtab('med-atual')">💊 Prescrição Atual (confirmar)</button>
-        <button class="subtab-btn" type="button" data-sub="med-pre" onclick="mudarSubtab('med-pre')">🗂️ Pré-Internação (26/11)</button>
-        <button class="subtab-btn" type="button" data-sub="hd-sessoes" onclick="mudarSubtab('hd-sessoes')">🩸 Hemodiálise &amp; Acesso</button>
-        <button class="subtab-btn" type="button" data-sub="seguranca" onclick="mudarSubtab('seguranca')">🛡️ Dieta, Líquidos &amp; Segurança</button>
-      </div>
-
-      <div id="sub-med-atual" class="subpanel active">
-        <div class="panel">
-          <h2 class="section-title rose">Medicações Citadas na Internação (Confirmar Prescrição Vigente no Prontuário)</h2>
-          <div class="callout alert">
-            <strong>Atenção:</strong> Nunca alterar nem suspender doses por conta própria. Lista consolidada dos relatos do grupo até 20/12/2026 — confirme horários e doses diretamente com a equipe de enfermagem/nefrologia.
-          </div>
-          <div class="table-wrap" style="box-shadow:none;">
-            <table class="mini-table" id="tabela-meds-atual"></table>
-          </div>
-        </div>
-      </div>
-
-      <div id="sub-med-pre" class="subpanel">
-        <div class="panel">
-          <h2 class="section-title indigo">Histórico Pré-Internação – Consulta Nefrológica (26/11/2026)</h2>
-          <p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;">
-            Exibidas <strong>separadas da prescrição hospitalar atual</strong> apenas como referência histórica.
-          </p>
-          <div class="table-wrap" style="box-shadow:none;">
-            <table class="mini-table" id="tabela-meds-pre"></table>
-          </div>
-          <p style="font-size:0.84rem;margin-top:8px;">
-            <strong>Contexto pré-internação (26/11):</strong> creatinina ~4,5 → 5,31 mg/dL na UPA, eTFG 10%, ureia 213 mg/dL, HbA1c 6,9%, PA baixa (até 8,9×4,5), sonolência, perda de apetite, dores nas pernas e confusão mental.
-          </p>
-        </div>
-      </div>
-
-      <div id="sub-hd-sessoes" class="subpanel">
-        <div class="panel">
-          <h2 class="section-title purple">Sessões de Hemodiálise &amp; Acesso Venoso</h2>
-          <div class="callout">
-            <strong>Divergência de contagem a confirmar:</strong> relatos do grupo listam sessões em <strong>27/11, 28/11, 30/11, 02/12, 04/12, 11/12, 12/12 (incompleta), 17/12 (remarcada) e 18/12 (noturna)</strong>, enquanto a planilha anterior anotava 03/12. Confirme datas exatas e se a coleta de sangue foi <strong>antes ou depois</strong> da sessão.
-          </div>
-          <form id="formHD" class="form-grid no-print" onsubmit="salvarHD(event)" style="margin-bottom:14px;padding:10px;background:var(--card-subtle);border-radius:12px;">
-            <div class="field"><label>Data</label><input type="text" id="hdData" placeholder="Ex.: 21/12" required /></div>
-            <div class="field"><label>Horário / Duração</label><input type="text" id="hdHora" placeholder="Ex.: 14h–17h30" /></div>
-            <div class="field"><label>Status</label>
-              <select id="hdStatus">
-                <option value="Realizada">Realizada</option>
-                <option value="Agendada">Agendada</option>
-                <option value="Adiada">Adiada</option>
-                <option value="Incompleta / acesso">Incompleta / acesso</option>
-              </select>
-            </div>
-            <div class="field"><label>Coleta de sangue?</label>
-              <select id="hdColeta">
-                <option value="Não informado">Não informado</option>
-                <option value="Antes da sessão">Antes da sessão</option>
-                <option value="Depois da sessão">Depois da sessão</option>
-                <option value="Sem coleta no dia">Sem coleta</option>
-              </select>
-            </div>
-            <div class="field"><label>Acesso / Intercorrência / Fonte</label><input type="text" id="hdObs" placeholder="Cateter pescoço, sem reação (família)" /></div>
-            <div class="field" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary btn-sm" style="min-height:42px;">+ Sessão</button></div>
-          </form>
-          <div class="table-wrap" style="box-shadow:none;">
-            <table class="mini-table" id="tabela-hd"></table>
-          </div>
-        </div>
-      </div>
-
-      <div id="sub-seguranca" class="subpanel">
-        <div class="two-col">
-          <div class="panel">
-            <h2 class="section-title teal">Dieta &amp; Meta de Líquidos (Divergência!)</h2>
-            <ul class="clean-list" id="dieta-list"></ul>
-          </div>
-          <div class="panel">
-            <h2 class="section-title amber">Cuidados Comportamentais &amp; Segurança Hospitalar</h2>
-            <ul class="clean-list" id="seguranca-list"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 6: IMAGEM & SABIN -->
+    <!-- TAB 4: IMAGEM & SABIN -->
     <section id="tab-imagem" class="tab-panel">
       <div class="two-col">
         <div class="panel">
-          <h2 class="section-title purple">Sabin – Ferro &amp; Metabolismo Ósseo (12/12/2026)</h2>
+          <h2 class="section-title purple">Sabin – Ferro &amp; Metabolismo Ósseo (12/12)</h2>
           <div class="bar-list" id="sabin-bars"></div>
         </div>
         <div class="panel">
-          <h2 class="section-title sky">Ultrassonografias (08/12 e 14/12/2026)</h2>
-          <div class="callout alert" style="margin-bottom:12px;">
-            <strong>Divergência sobre origem dos cistos:</strong> o laudo/resumo de 08/12 fala em <em>doença renal policística</em> (sugerindo avaliar histórico familiar), mas a atualização de 11/12 atribuída à Dra. Fernanda afirma que <em>NÃO é genético</em> (<em>Doença Renal Cística Adquirida / multifatorial</em>). Confirmar por escrito no prontuário/alta.
-          </div>
+          <h2 class="section-title sky">Ultrassonografias (08/12 e 14/12)</h2>
           <div id="ultrassom-box"></div>
           <details class="accordion">
             <summary>Entender melhor: o que são os cistos renais?</summary>
             <div class="acc-body">
               <ul>
                 <li>São pequenas bolsas benignas cheias de líquido claro ("cistos simples anecoicos"), sem caráter tumoral.</li>
-                <li>Na presença de muitos cistos nos dois rins (maiores medidos em 08/12: <strong>7,1 cm</strong> à direita e <strong>5,9 cm</strong> à esquerda), o tecido saudável é comprimido e a filtração diminui gradualmente.</li>
-                <li>A confirmação entre origem hereditária (policística) ou adquirida depende do esclarecimento formal da equipe de nefrologia.</li>
+                <li>Na doença renal policística, dezenas de cistos crescem lentamente nos dois rins ao longo de décadas (maiores medidos em 08/12: <strong>7,1 cm</strong> à direita e <strong>5,9 cm</strong> à esquerda), comprimindo o tecido saudável e reduzindo a filtração.</li>
+                <li>Costumam ter origem hereditária e frequentemente se associam à pressão arterial elevada.</li>
               </ul>
             </div>
           </details>
@@ -1051,7 +692,7 @@
 
       <div class="two-col">
         <div class="panel">
-          <h2 class="section-title rose">Troponina Cardíaca, Tireoide &amp; VHS</h2>
+          <h2 class="section-title rose">Troponina Cardíaca &amp; Tireoide</h2>
           <div id="cardio-tireoide-box"></div>
         </div>
         <div class="panel">
@@ -1061,63 +702,39 @@
       </div>
     </section>
 
-    <!-- TAB 7: CHECKLIST & PERGUNTAS -->
+    <!-- TAB 5: CHECKLIST -->
     <section id="tab-checklist" class="tab-panel">
       <div class="panel">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
-          <h2 class="section-title amber" style="margin:0;flex:1 1 260px;">Perguntas &amp; Pendências para a Equipe de Saúde</h2>
-          <div class="no-print" style="display:flex;gap:7px;flex-wrap:wrap;">
-            <button class="btn btn-primary btn-sm" type="button" onclick="copiarChecklist()">📋 Copiar Pauta</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="exportarJSON()">⬇️ JSON</button>
-            <button class="btn btn-outline btn-sm" type="button" onclick="resetarChecklist()">Restaurar padrão</button>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <h2 class="section-title amber" style="margin:0;flex:1 1 260px;">Checklist para as Próximas Avaliações Médicas</h2>
+          <div class="btn-reset-wrap" style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" onclick="copiarChecklist()">📋 Copiar Pauta</button>
+            <button class="btn btn-outline" type="button" onclick="resetarChecklist()">Restaurar padrão</button>
           </div>
         </div>
-
-        <div class="filter-row no-print">
-          <span style="font-size:0.8rem;font-weight:700;color:var(--muted);">Filtrar:</span>
-          <button class="chip active" type="button" data-qfilt="todos" onclick="mudarFiltroQ('todos')">Todas</button>
-          <button class="chip" type="button" data-qfilt="Aberta" onclick="mudarFiltroQ('Aberta')">Abertas</button>
-          <button class="chip" type="button" data-qfilt="Em acompanhamento" onclick="mudarFiltroQ('Em acompanhamento')">Em acompanhamento</button>
-          <button class="chip" type="button" data-qfilt="Respondida" onclick="mudarFiltroQ('Respondida')">Respondidas</button>
-        </div>
-
         <div id="checklist-container"></div>
-
-        <div class="no-print" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
-          <input type="text" id="novoItemCheck" class="search-input" placeholder="Adicionar nova dúvida ou pendência para a equipe médica..." />
-          <select id="novaPrioCheck" class="search-input" style="flex:0 1 150px;">
-            <option value="alta">Prioridade alta</option>
-            <option value="media" selected>Acompanhar</option>
-            <option value="ok">Rotina</option>
-          </select>
+        <div class="add-check-row">
+          <input type="text" id="novoItemCheck" placeholder="Adicionar nova dúvida ou pendência para o médico..." />
           <button class="btn btn-primary" type="button" onclick="adicionarItemCheck()">+ Adicionar</button>
         </div>
         <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">
-          As respostas, status e registros do Diário ficam salvos localmente neste aparelho (use <strong>Backup JSON</strong> para enviar ou transferir para outro celular).
+          As marcações ficam salvas localmente apenas neste navegador/aparelho.
         </p>
       </div>
     </section>
   </main>
 
-  <nav class="bottom-nav no-print" aria-label="Navegação rápida móvel">
-    <button class="bnav-btn active" type="button" data-btab="visao"><span class="ico">🏠</span>Início</button>
-    <button class="bnav-btn" type="button" data-btab="diario"><span class="ico">📝</span>Diário</button>
-    <button class="bnav-btn" type="button" data-btab="tabela"><span class="ico">📋</span>Exames</button>
-    <button class="bnav-btn" type="button" data-btab="meds"><span class="ico">💊</span>Meds/HD</button>
-    <button class="bnav-btn" type="button" data-btab="checklist"><span class="ico">✅</span>Perguntas</button>
-  </nav>
-
   <footer>
-    <p><strong>Diário organizado pela família</strong> a partir de relatos dos acompanhantes, do grupo familiar e do Portal de Exames da SES-DF e Sabin. <strong>Não é prontuário, laudo nem parecer médico.</strong> Nenhum dado documental (CPF, RG, CNS, número SES ou telefone) é exibido nesta página.</p>
+    <p><strong>Painel de acompanhamento familiar</strong> — dados organizados a partir dos laudos laboratoriais e de imagem enviados pela família (SES-DF e Sabin). Não substitui prontuário oficial nem avaliação médica.</p>
   </footer>
 
   <!-- Modal PDF Fallback -->
   <div class="modal-backdrop" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
     <div class="modal-box">
       <h3 id="pdfModalTitle">PDF pronto!</h3>
-      <p id="pdfModalMsg">O relatório colorido (5 páginas) foi gerado com gráficos, tabela completa, medicações, HD, sinais vitais e perguntas pendentes.</p>
+      <p id="pdfModalMsg">O relatório colorido foi gerado. Se o download não iniciar automaticamente, use os botões abaixo.</p>
       <div class="modal-actions">
-        <a id="pdfDownloadLink" class="btn btn-primary" download="painel_diario_seu_neto.pdf" style="text-decoration:none;">⬇️ Salvar arquivo PDF</a>
+        <a id="pdfDownloadLink" class="btn btn-primary" download="painel_saude_seu_neto.pdf" style="text-decoration:none;">⬇️ Salvar arquivo PDF</a>
         <a id="pdfOpenLink" class="btn btn-outline" target="_blank" rel="noopener" style="text-decoration:none;">↗ Abrir em nova aba</a>
         <button class="btn btn-outline" type="button" onclick="fecharModalPdf()">Fechar</button>
       </div>
@@ -1129,61 +746,97 @@
   <script>
     /* =========================================================================
        CENTRAL DE DADOS — EDITE APENAS ESTE OBJETO QUANDO SAÍREM NOVOS EXAMES
-       Privacidade: sem CPF, RG, CNS/SUS, número SES, telefone ou endereço.
+       (Sem CPF, telefone, endereço ou número de prontuário por privacidade)
        ========================================================================= */
     const RELATORIO_DADOS = {
       paciente: {
-        nomeExibicao: "Seu Neto", // Edite se desejar exibir outro nome
-        perfil: "78 anos • Masculino • Internação no HRT • Acompanhamento Nefrológico Familiar",
-        ultimaAtualizacaoExames: "19/12/2026",
-        ultimoRelatoGrupo: "20/12/2026 18:13",
-        periodo: "26/11/2026 a 19/12/2026 (relatos até 20/12)",
-        equipe: "Supervisão: Dra. Fernanda • Residentes: Dr. Eduardo e Dr. Vitor",
+        nomeExibicao: "Seu Neto", // Troque aqui se desejar exibir o nome completo
+        perfil: "78 anos • Masculino • Acompanhamento Nefrológico Familiar",
+        ultimaAtualizacao: "19/12/2026",
+        periodo: "26/11/2026 a 19/12/2026",
         badges: [
-          { texto: "DRC Estágio 5", cls: "" },
-          { texto: "Em Hemodiálise", cls: "highlight" },
-          { texto: "Cistos Renais (origem em confirmação)", cls: "warn" },
-          { texto: "DM2 • HAS • Gota • Hipotireoidismo", cls: "" },
-          { texto: "Exames até 19/12 • Relatos 20/12", cls: "" }
+          { texto: "DRC Estágio 5", destaque: false },
+          { texto: "Em Hemodiálise", destaque: true },
+          { texto: "Doença Renal Policística", destaque: false },
+          { texto: "Atualizado em 19/12/2026", destaque: false }
         ]
       },
 
-      acompanhantes: [
-        "Altemar", "Diego", "Eduardo", "Ione", "Isa (Isabele)", "Lorrany",
-        "Loyane", "Maria", "Mary", "Matheus", "Patrícia", "Sidney", "Vitor", "William"
-      ],
-
+      // Ordem cronológica das coletas da tabela principal
       datas: ["26/11", "28/11", "30/11", "01/12", "03/12", "05/12", "06/12", "10/12", "12/12", "17/12", "19/12"],
 
+      // Cartões de status da aba Visão Geral
       kpis: [
-        { titulo: "Ureia & Creatinina", valor: "128 / 4,25", unidade: "mg/dL", status: "good", tag: "19/12 • Menor nível", meta: "eTFG estimada: 14 mL/min (era 275 / 7,83 em 26/11)" },
-        { titulo: "Cálcio Sérico", valor: "8,0", unidade: "mg/dL", status: "alert", tag: "19/12 • Atenção", meta: "Ref.: 8,8–10,0 • Em 18/12 iniciou carbonato de cálcio 500 mg" },
-        { titulo: "Fósforo", valor: "5,9", unidade: "mg/dL", status: "warn", tag: "19/12 • Em queda", meta: "Ref.: 2,3–4,7 • Baixou de 7,4 (17/12)" },
-        { titulo: "Potássio", valor: "4,9", unidade: "mmol/L", status: "good", tag: "19/12 • Normalizado", meta: "Ref.: 3,5–5,1 • Voltou à faixa de referência" },
-        { titulo: "Hemoglobina", valor: "10,2", unidade: "g/dL", status: "alert", tag: "19/12 • Em queda", meta: "Era 11,9 (05/12) • Saturação transf. 12% no Sabin (12/12)" },
-        { titulo: "Plaquetas", valor: "244", unidade: "mil/µL", status: "good", tag: "19/12 • Em alta", meta: "Ref.: 150–450 • Maior valor da série (121 em 26/11)" }
+        {
+          titulo: "Ureia & Creatinina",
+          valor: "128 / 4,25",
+          unidade: "mg/dL",
+          status: "good",
+          tag: "Melhor nível",
+          meta: "eTFG estimada: 14 mL/min (26/11 era 275 / 7,83)"
+        },
+        {
+          titulo: "Cálcio Sérico",
+          valor: "8,0",
+          unidade: "mg/dL",
+          status: "alert",
+          tag: "Atenção",
+          meta: "Ref.: 8,8 – 10,0 • Caiu de 9,2 (17/12) para 8,0"
+        },
+        {
+          titulo: "Fósforo",
+          valor: "5,9",
+          unidade: "mg/dL",
+          status: "warn",
+          tag: "Em queda",
+          meta: "Ref.: 2,3 – 4,7 • Baixou de 7,4 (17/12)"
+        },
+        {
+          titulo: "Potássio",
+          valor: "4,9",
+          unidade: "mmol/L",
+          status: "good",
+          tag: "Normalizado",
+          meta: "Ref.: 3,5 – 5,1 • Voltou à faixa normal"
+        },
+        {
+          titulo: "Hemoglobina",
+          valor: "10,2",
+          unidade: "g/dL",
+          status: "alert",
+          tag: "Anemia leve",
+          meta: "Ref.: 13,5 – 17,5 • Caiu gradualmente desde 05/12 (11,9)"
+        },
+        {
+          titulo: "Plaquetas",
+          valor: "244",
+          unidade: "mil/µL",
+          status: "good",
+          tag: "Em alta",
+          meta: "Ref.: 150 – 450 • Maior valor da série (121 em 26/11)"
+        }
       ],
 
       destaques: [
-        { tipo: "good", texto: "<strong>Função renal (19/12):</strong> menor patamar de ureia (128 mg/dL) e creatinina (4,25 mg/dL) da série, com eTFG em 14 mL/min e potássio normalizado (4,9 mmol/L)." },
-        { tipo: "alert", texto: "<strong>Tremores &amp; Cálcio (19–20/12):</strong> cálcio caiu para 8,0 mg/dL (19/12). Iniciado carbonato de cálcio 500 mg M/T/N em 18/12; em 20/12 à tarde os tremores retornaram de forma mais leve." },
-        { tipo: "alert", texto: "<strong>Anemia &amp; Ferro:</strong> hemoglobina baixou para 10,2 g/dL (eritroblastos 0,12 mil/µL em 19/12). Sabin (12/12): ferritina normal (227), saturação de transferrina baixa (12%)." },
-        { tipo: "warn", texto: "<strong>Divergências para confirmar com a equipe:</strong> origem dos cistos (hereditária vs. adquirida), dose de Levotiroxina (150 mcg vs. 'mg'), dose de Furosemida (3+3 vs. 2 cp em 20/12) e limite de líquidos (500 mL vs. 1 L)." },
-        { tipo: "purple", texto: "<strong>Acesso &amp; HD:</strong> cateter teve falha de fluxo (12/12) e curativo soltando (20/12); equipe cita troca por cateter de longa permanência. Em 16/12 houve inchaço no acesso periférico." },
-        { tipo: "warn", texto: "<strong>Exames sem laudo &amp; Vacinas:</strong> confirmar laudos do exame retal (08/12), TC pernas/pés (10/12) e ECG (11/12). Cobrar ecocardiograma. Anti-HBs 2,0 UI/L (avaliar vacina Hepatite B) e surto de COVID-19 no HRT (18/12)." }
+        { tipo: "good", texto: "<strong>Função renal (19/12):</strong> melhor patamar registrado no período — Ureia 128 mg/dL, Creatinina 4,25 mg/dL e eTFG 14 mL/min." },
+        { tipo: "good", texto: "<strong>Potássio e Fósforo:</strong> potássio voltou ao normal (4,9 mmol/L) e fósforo caiu de 7,4 para 5,9 mg/dL. Sódio normal (136 mmol/L, no limite inferior)." },
+        { tipo: "alert", texto: "<strong>Cálcio baixo (19/12):</strong> 8,0 mg/dL (menor valor da série). Acompanhar com a equipe médica, especialmente se houver tremores ou espasmos musculares." },
+        { tipo: "alert", texto: "<strong>Anemia e ferro:</strong> hemoglobina baixou para 10,2 g/dL (com eritroblastos em 0,12 mil/µL em 19/12). No Sabin (12/12), ferritina normal (227), mas saturação de transferrina baixa (12%)." },
+        { tipo: "purple", texto: "<strong>Troponina I ultrassensível:</strong> 27,6 ng/L (11/12) e 33,6 ng/L (12/12), acima de 12,0. Leve elevação merece correlação clínica/eletrocardiograma." },
+        { tipo: "warn", texto: "<strong>Vacinação &amp; laudo de urina:</strong> Anti-HBs em 2,0 UI/L (não reagente — checar reforço da Hepatite B). Conferir via original da urocultura de 05/12." }
       ],
 
       timeline: [
-        { cls: "", data: "2021 – 2025", texto: "18/03/21: 1ª dose COVID. 23/09/21: suspeita de gota. 23/04/25: urologista (ITU + antibiótico); relato de sangue nas fezes negado pelo paciente; pedida colonoscopia." },
-        { cls: "alert", data: "17–18/11/26", texto: "17/11: rins 17%, hipotensão e confusão. 18/11: hipoglicemia grave (28 mg/dL), dor no peito, Bombeiros → UPA Ceilândia (inchaço e glicose venosa)." },
-        { cls: "", data: "26–28/11", texto: "Internado no HRT (PA 7x4→8x6; Ur 275 / Cr 7,83). 27/11: fezes com sangue escuro, baba, 1ª HD (2h). 28/11: retirou sonda; 2ª HD (2h30) c/ vômito; peso 84,2 kg (ref. 92 kg)." },
-        { cls: "", data: "29/11–02/12", texto: "Queimação nos pés, pedido proctologista e ecocardiograma. 01/12: procto contraindicou colonoscopia. 02/12: HD 3h sem reação." },
-        { cls: "warn", data: "03–06/12", texto: "Reunião 03/12: decisão por hemodiálise. Aumentada furosemida, iniciada losartana; peso diário pedido. 04/12: início AAS. 05/12: EAS sem infecção (urocultura a confirmar). 06/12: dor pés/gota; VHS 55." },
-        { cls: "warn", data: "07–09/12", texto: "Tremores/choques (derrubou copo). 08/12: exame retal + US renal (cistos 7,1 cm D / 5,9 cm E); veia fechou na troca do cateter. 09/12: novo cateter inserido." },
-        { cls: "purple", data: "10–14/12", texto: "10/12: TC pernas/pés (HRC). 11/12: ardência no peito → ECG; Troponina 27,6→33,6; HD 4h. 12/12: Sabin (Vit D 44, PTH 99,6, Sat 12%); cateter <100%. 13/12: peso 83 kg, pé D inchado. 14/12: US parede (diástase + 2 hérnias)." },
-        { cls: "alert", data: "16–20/12", texto: "16/12: fastio/espasmos; acesso periférico inchou. 18/12: mantidos AAS e gabapentina; prescrito cálcio 500 mg M/T/N; surto COVID no HRT; HD noturna. 19/12: Ur 128/Cr 4,25, Ca 8,0, Hb 10,2, Plaq 244. 20/12: curativo soltando; tremores leves à tarde." }
+        { cls: "", data: "26/11", texto: "Admissão com ureia 275 mg/dL, creatinina 7,83 mg/dL, fósforo 8,2 mg/dL e plaquetas 121 mil/µL." },
+        { cls: "", data: "28/11 – 03/12", texto: "Início da hemodiálise, queda expressiva das toxinas (ureia chegou a 103 em 03/12). PTH inicial: 365,2 pg/mL; Anti-HBs: 2,0 UI/L." },
+        { cls: "warn", data: "05/12 – 06/12", texto: "PTH caiu para 188,3 pg/mL. VHS 55 mm/h. EAS sem infecção; urocultura com texto truncado a confirmar no original." },
+        { cls: "", data: "08/12", texto: "US renal confirmou doença renal policística (maiores cistos: 7,1 cm D / 5,9 cm E). Coleta de sangue não realizada (paciente ausente)." },
+        { cls: "warn", data: "10/12 – 12/12", texto: "Subida de ureia/fósforo antes de sessão. Troponina 27,6 → 33,6 ng/L. Sabin (12/12): Vit D 44 ng/mL, PTH 99,6 pg/mL, Saturação de transferrina 12%." },
+        { cls: "", data: "14/12", texto: "US de parede abdominal: diástase 2,7 cm e duas pequenas hérnias gordurosas — reforça segurança da hemodiálise." },
+        { cls: "alert", data: "17/12 – 19/12", texto: "Em 19/12: melhor ureia/creatinina (128/4,25), potássio normal (4,9), plaquetas 244 mil/µL, porém cálcio caiu para 8,0 e Hb para 10,2 g/dL." }
       ],
 
+      // Tabela completa — ordem das colunas corresponde ao array `datas`
       exames: [
         { nome: "Ureia", unid: "mg/dL", cat: "renal", ref: "18 – 55", min: 18, max: 55, vals: [275, 247, 146, 141, 103, 125, 160, 190, 187, 141, 128] },
         { nome: "Creatinina", unid: "mg/dL", cat: "renal", ref: "0,70 – 1,30", min: 0.70, max: 1.30, dec: 2, vals: [7.83, 5.78, 4.55, 4.82, 4.44, 4.65, 5.40, 6.02, 5.31, 5.07, 4.25] },
@@ -1201,7 +854,7 @@
         { nome: "Linfócitos Típicos", unid: "mil/µL", cat: "hemo", ref: "0,90 – 2,90", min: 0.90, max: 2.90, dec: 2, vals: [0.74, 0.49, 0.97, 1.12, 0.97, 1.06, 0.87, 0.92, 0.96, 0.97, 0.90] },
         { nome: "Plaquetas", unid: "mil/µL", cat: "hemo", ref: "150 – 450", min: 150, max: 450, vals: [121, 123, 132, 153, 163, 193, 183, 213, 209, 211, 244] },
 
-        { nome: "Glicemia (soro)", unid: "mg/dL", cat: "outros", ref: "74 – 99", min: 74, max: 99, vals: [null, 154, 122, 148, 141, 98, 98, null, null, null, null] },
+        { nome: "Glicemia", unid: "mg/dL", cat: "outros", ref: "74 – 99", min: 74, max: 99, vals: [null, 154, 122, 148, 141, 98, 98, null, null, null, null] },
         { nome: "Proteínas Totais", unid: "g/dL", cat: "outros", ref: "6,4 – 8,3", min: 6.4, max: 8.3, dec: 1, vals: [null, null, null, null, null, 6.6, null, 6.9, 6.4, 6.4, null] },
         { nome: "Albumina", unid: "g/dL", cat: "outros", ref: "3,5 – 5,0", min: 3.5, max: 5.0, dec: 1, vals: [null, null, null, null, null, 4.3, null, 3.9, 3.9, 3.9, null] },
         { nome: "TGO", unid: "U/L", cat: "outros", ref: "5 – 34", min: 5, max: 34, vals: [null, 28, null, null, null, null, 17, null, null, null, null] },
@@ -1209,95 +862,11 @@
         { nome: "Fosfatase Alcalina", unid: "U/L", cat: "outros", ref: "40 – 150", min: 40, max: 150, vals: [null, 35, null, null, null, 53, null, null, null, null, null] }
       ],
 
+      // Série do PTH (SES-DF + Sabin)
       pthSerie: [
         { data: "28/11 (SES)", val: 365.2 },
         { data: "05/12 (SES)", val: 188.3 },
         { data: "12/12 (Sabin)", val: 99.6 }
-      ],
-
-      vitaisPadrao: [
-        { data: "18/11", hora: "—", pa: "—", sys: null, dia: null, glic: 28, peso: null, obs: "Crise hipoglicemia (Bombeiros → UPA Ceilândia)" },
-        { data: "26/11", hora: "18:17", pa: "7x4 → 8x6", sys: 80, dia: 60, glic: null, peso: null, obs: "Admissão ala vermelha HRT" },
-        { data: "28/11", hora: "07:13", pa: "10x7", sys: 105, dia: 66, glic: 109, peso: 84.2, obs: "Ref. prévia citada: 92 kg" },
-        { data: "30/11", hora: "12:20", pa: "10x6", sys: 100, dia: 60, glic: 85, peso: null, obs: "Pós-HD manhã" },
-        { data: "01/12", hora: "08:52", pa: "13x7", sys: 130, dia: 70, glic: 85, peso: null, obs: "Manhã tranquila" },
-        { data: "04/12", hora: "15:05", pa: "15x11 → 9x11*", sys: 150, dia: 110, glic: null, peso: null, obs: "*'9x11' grafado no grupo (conferir digitação)" },
-        { data: "06/12", hora: "13:03", pa: "14x11", sys: 140, dia: 110, glic: 136, peso: null, obs: "Normalizou à tarde" },
-        { data: "07/12", hora: "16:10", pa: "Normal", sys: null, dia: null, glic: 84, peso: 85.0, obs: "Relatado pela família" },
-        { data: "08/12", hora: "13:31", pa: "—", sys: null, dia: null, glic: 95, peso: null, obs: "114 mg/dL às 17:05" },
-        { data: "08/12", hora: "17:05", pa: "—", sys: null, dia: null, glic: 114, peso: null, obs: "Após tentativa de troca de cateter" },
-        { data: "10/12", hora: "14:14", pa: "14x9", sys: 140, dia: 90, glic: 124, peso: null, obs: "SpO₂ 93% • 94 mg/dL às 17:04" },
-        { data: "10/12", hora: "17:04", pa: "—", sys: null, dia: null, glic: 94, peso: null, obs: "Retorno da TC no HRC" },
-        { data: "12/12", hora: "10:04", pa: "10x6", sys: 100, dia: 60, glic: 90, peso: null, obs: "FC 'normal' • Sabin colhido 11:45" },
-        { data: "13/12", hora: "12:49", pa: "—", sys: null, dia: null, glic: 133, peso: 83.0, obs: "Pé D inchado • 98 mg/dL às 16:25" },
-        { data: "13/12", hora: "16:25", pa: "—", sys: null, dia: null, glic: 98, peso: null, obs: "Recebeu comprimido de cálcio" },
-        { data: "17/12", hora: "09:37", pa: "8x6 → 9x5", sys: 90, dia: 50, glic: 103, peso: null, obs: "Glicemia medida às 16:34" },
-        { data: "18/12", hora: "09:12", pa: "12x8", sys: 120, dia: 80, glic: 124, peso: null, obs: "HD noturna ~18h–22h38" },
-        { data: "19/12", hora: "05:56", pa: "—", sys: null, dia: null, glic: 81, peso: null, obs: "Jejum/madrugada" },
-        { data: "19/12", hora: "12:03", pa: "—", sys: null, dia: null, glic: 80, peso: null, obs: "Antes/durante almoço" },
-        { data: "20/12", hora: "13:24", pa: "—", sys: null, dia: null, glic: 118, peso: null, obs: "Após almoço" },
-        { data: "20/12", hora: "16:36", pa: "—", sys: null, dia: null, glic: 128, peso: null, obs: "Tremores leves à tarde" }
-      ],
-
-      medsAtuais: [
-        { med: "Levotiroxina sódica", dose: "1 cp em jejum ('150mg' no grupo)", status: "warn", obs: "ALERTA DE UNIDADE: confirmar se é 150 mcg (como na consulta de 26/11)." },
-        { med: "Renovi B", dose: "1 cp após o café", status: "ok", obs: "Vitamina do complexo B." },
-        { med: "Addera D3 50.000 UI", dose: "1 cp/semana (sábados)", status: "warn", obs: "Em 03/12 quase foi dada fora do dia — sempre conferir dia da semana." },
-        { med: "Tasulil / Tansulil (próstata)", dose: "1 cp à noite", status: "ok", obs: "Faltou em 05/12; confirmar fornecimento hospital vs. família." },
-        { med: "Furosemida 40 mg", dose: "03/12: 3 cp M + 3 cp T", status: "warn", obs: "DIVERGÊNCIA: em 20/12 às 14h23 tomou '2 comprimidinhos'. Confirmar dose atual." },
-        { med: "Losartana 50 mg", dose: "12/12h (iniciada 03/12)", status: "warn", obs: "Não voltou a ser confirmada após 03/12; checar se segue ativa com quedas de PA." },
-        { med: "AAS", dose: "1x/dia após o almoço (~12h)", status: "ok", obs: "Paciente disse que fora suspenso (12/12), mas nefrologista confirmou uso (18/12)." },
-        { med: "Gabapentina", dose: "Pós-HD / neuropatia periférica", status: "warn", obs: "Mantida em 18/12; confirmar com equipe se contribui para os tremores/espasmos." },
-        { med: "Carbonato de cálcio 500 mg", dose: "Manhã, tarde e noite (desde 18/12)", status: "ok", obs: "Usar reserva da gaveta apenas se faltar entrega do hospital (evitar duplicar)." },
-        { med: "Dipirona (gotas / EV)", dose: "Se dor", status: "ok", obs: "Usada para dor nos pés (30/11) e dor de cabeça (04 e 06/12)." },
-        { med: "'Selicato de feracerato' (sic)", dose: "Via venosa (16/12 noite)", status: "alert", obs: "Grafia no grupo — confirmar nome e dose exatos no prontuário (houve inchaço no acesso)." },
-        { med: "Medicação para gota", dose: "Prometida 06/12 e 12/12", status: "warn", obs: "Não há confirmação no grupo se foi iniciada." }
-      ],
-
-      medsPre: [
-        { med: "Gliclazida 30 mg", obs: "Uso anterior à internação (diabetes)" },
-        { med: "Levotiroxina 150 mcg", obs: "1 cp em jejum (unidade registrada em mcg)" },
-        { med: "Tansulosina 0,4 mg", obs: "Próstata" },
-        { med: "Furosemida", obs: "Uso anterior em dias alternados" },
-        { med: "Hidralazina 12/12h", obs: "Somente se PA > 14" },
-        { med: "Enalapril / Losartana / Glibenclamida", obs: "Registrados como SUSPENSOS em 26/11 (atenção: losartana voltou em 03/12)" }
-      ],
-
-      hdPadrao: [
-        { data: "27/11", hora: "2h", status: "Realizada", coleta: "Não informado", acesso: "Cateter HD", obs: "1ª sessão, sem reação (família)" },
-        { data: "28/11", hora: "2h30", status: "Realizada", coleta: "11:15 (confirmar relação)", acesso: "Cateter HD (sem heparina citado)", obs: "Vômito pós-sessão (família)" },
-        { data: "30/11", hora: "Manhã (~3h)", status: "Realizada", coleta: "08:32 (confirmar relação)", acesso: "Cateter HD", obs: "Sem relato de reação (família)" },
-        { data: "02/12", hora: "3h", status: "Realizada", coleta: "Sem coleta", acesso: "Cateter HD", obs: "Sem reação (família). Planilha antiga citava 03/12." },
-        { data: "04/12", hora: "Manhã", status: "Realizada", coleta: "Sem coleta", acesso: "Cateter HD", obs: "Iniciada antes das 09h50 (família)" },
-        { data: "08/12", hora: "Tarde", status: "Complicação", coleta: "Ausente na coleta 11:48", acesso: "Troca de cateter", obs: "Veia fechou; ficou sem cateter" },
-        { data: "09/12", hora: "Manhã", status: "Procedimento", coleta: "—", acesso: "Novo cateter (pescoço)", obs: "Inserido com sucesso (família)" },
-        { data: "11/12", hora: "~4h (13h28)", status: "Realizada", coleta: "Troponina 18:08", acesso: "Cateter pescoço", obs: "Espasmos diminuíram após sessão (família)" },
-        { data: "12/12", hora: "Manhã", status: "Incompleta / acesso", coleta: "11:34 (SES) / 11:45 (Sabin)", acesso: "Cateter < 100%", obs: "Médico avaliou fluxo reduzido" },
-        { data: "16/12", hora: "—", status: "Adiada", coleta: "—", acesso: "Aguarda cateter longa perm.", obs: "Remarcada para 17/12 (família)" },
-        { data: "18/12", hora: "~18h–22h38", status: "Realizada", coleta: "—", acesso: "Cateter pescoço", obs: "HD noturna; comeu ceia após (família)" }
-      ],
-
-      dietaInfo: [
-        { tipo: "alert", texto: "<strong>Divergência de líquidos:</strong> aviso fixado no grupo diz <strong>500 mL/dia</strong>; em 20/12 o paciente alegou <strong>1 L/dia</strong>; na consulta pré-diálise (26/11) era <strong>800 mL–1 L</strong> (máx. 1,2 L). Confirmar limite oficial!" },
-        { tipo: "warn", texto: "<strong>Fósforo, potássio, sal e doces:</strong> evitar chocolates/doces (houve episódio de chocolate na gaveta e ganho de visitante em 03/12), reduzir sal e controlar fontes de fósforo." },
-        { tipo: "good", texto: "<strong>Evolução alimentar:</strong> períodos de fastio (ex.: 16/12) e reclamação do sal, mas em 20/12 comeu bem almoço e janta. Manter acompanhamento nutricional pelo emagrecimento (92 → 83 kg)." }
-      ],
-
-      segurancaInfo: [
-        { tipo: "alert", texto: "<strong>Surtos e higienização:</strong> aviso de <strong>surto de COVID-19 no HRT (18/12)</strong> — uso obrigatório de máscara e álcool nas mãos. Usar copos descartáveis (evitar mesma garrafinha). Em 06/12 houve quase reutilização de lanceta de glicemia que caiu no chão." },
-        { tipo: "warn", texto: "<strong>Comportamento &amp; quedas:</strong> já negou sangue nas fezes (2025 e 27/11), negou quase queda (10/12), tentou trancar porta do banheiro (30/11), não respeitou repouso pós-cateter (08/12) e deu informações divergentes sobre remédios (02, 12 e 20/12)." },
-        { tipo: "purple", texto: "<strong>Acesso venoso &amp; curativo:</strong> curativo do cateter no pescoço solta com frequência (barba / calor — trocado em 20/12). Veia do braço fina (coleta costuma ser melhor na mão, embora em 10/12 tenha saído no braço)." }
-      ],
-
-      pendentes: [
-        { exame: "Exame via retal / retossigmoidoscopia (08/12)", status: "Realizado — sem laudo no grupo", motivo: "Feito após preparo noturno; cobrar resultado." },
-        { exame: "Tomografia de pernas/pés (10/12 – HRC)", status: "Realizado — sem laudo no grupo", motivo: "Feita para investigar dores nos pés/pernas." },
-        { exame: "Eletrocardiograma (11/12)", status: "Pedido por ardência no peito — sem laudo", motivo: "Conferir resultado junto com a Troponina." },
-        { exame: "Ecocardiograma", status: "Pendente", motivo: "Solicitado em 29/11 e cobrado novamente em 18/12." },
-        { exame: "Cateter de longa permanência", status: "Pendente", motivo: "Citado pela equipe desde antes de 16/12." },
-        { exame: "Coleta de sangue 08/12 (11:48)", status: "Não colhida", motivo: "Paciente não localizado (coincidiu com US/exame retal)." },
-        { exame: "PCR, PSA Total e PSA Livre (10–12/12)", status: "Indisponíveis (SES-DF)", motivo: "Falta de kit/reagente no laboratório." },
-        { exame: "Sódio (12/12) e Ferro/Vit D/CTLF (SES)", status: "Indisponíveis (SES-DF)", motivo: "Falta de reagente (Ferro/Vit D/PTH feitos no Sabin 12/12)." }
       ],
 
       sabin: [
@@ -1313,296 +882,112 @@
         {
           titulo: "Ultrassonografia Renal e Vias Urinárias (08/12/2026)",
           itens: [
-            "Rins aumentados (~14,0 cm D / ~11,4 cm E nas imagens) com múltiplos cistos simples anecoicos.",
-            "Maiores cistos: <strong>7,1 cm</strong> no rim direito e <strong>5,9 cm</strong> no rim esquerdo.",
-            "Sem cálculos ou obstrução urinária. Próstata ~24 g (23,5 mL, normal p/ idade) e bexiga sem alterações."
+            "Quadro compatível com <strong>doença renal policística</strong> (múltiplos cistos simples anecoicos nos dois rins).",
+            "Maiores cistos descritos: <strong>7,1 cm</strong> no rim direito e <strong>5,9 cm</strong> no rim esquerdo."
           ]
         },
         {
           titulo: "Ultrassonografia da Parede Abdominal (14/12/2026)",
           itens: [
-            "<strong>Diástase dos retos abdominais</strong> epigástrica medindo até <strong>2,7 cm</strong>.",
-            "<strong>Hérnia supraumbilical</strong> gordurosa (orifício 0,3 cm; conteúdo ~0,5 × 0,5 cm).",
-            "<strong>Hérnia paraumbilical</strong> gordurosa (orifício 1,0 cm; conteúdo 1,7 × 1,6 cm).",
-            "Sem coleções, cistos ou calcificações. Reforça a escolha pela <strong>hemodiálise</strong>."
+            "<strong>Diástase dos retos abdominais</strong> na região epigástrica medindo até <strong>2,7 cm</strong>.",
+            "<strong>Hérnia supraumbilical</strong> de conteúdo gorduroso (orifício 0,3 cm; conteúdo ~0,5 × 0,5 cm).",
+            "<strong>Hérnia paraumbilical</strong> de conteúdo gorduroso (orifício 1,0 cm; conteúdo 1,7 × 1,6 cm).",
+            "Sem coleções, cistos ou calcificações na parede abdominal. Sem urgência cirúrgica imediata.",
+            "<strong>Impacto prático:</strong> reforça que a <strong>hemodiálise</strong> é a opção mais segura frente à diálise peritoneal."
           ]
         }
       ],
 
       cardioTireoide: [
         { exame: "Troponina I (11/12 18:08)", res: "27,6 ng/L", ref: "< 12,0 ng/L", obs: "Discretamente elevada" },
-        { exame: "Troponina I (12/12 11:34)", res: "33,6 ng/L", ref: "< 12,0 ng/L", obs: "+6,0 ng/L vs. 11/12" },
-        { exame: "TSH (28/11)", res: "6,46 mcUI/mL", ref: "0,35 – 4,94", obs: "Levemente alto" },
+        { exame: "Troponina I (12/12 11:34)", res: "33,6 ng/L", ref: "< 12,0 ng/L", obs: "+6,0 ng/L em relação a 11/12" },
+        { exame: "TSH (28/11)", res: "6,46 mcUI/mL", ref: "0,35 – 4,94", obs: "Levemente alto (sugere repetição estável)" },
         { exame: "T4 Livre (28/11)", res: "1,52 ng/dL", ref: "0,70 – 1,48", obs: "No limite superior" },
-        { exame: "VHS 1ª hora (06/12)", res: "55 mm/h", ref: "0 – 20 mm/h", obs: "Elevado (inespecífico)" }
+        { exame: "VHS 1ª hora (06/12)", res: "55 mm/h", ref: "0 – 20 mm/h", obs: "Elevado (marcador inespecífico)" }
       ],
 
       sorologiasUrina: [
         { exame: "Sífilis / Teste Rápido (28/11)", res: "Não Reagente", obs: "Normal" },
         { exame: "Hepatite B – HBsAg (28/11)", res: "Não Reagente", obs: "Sem infecção ativa" },
         { exame: "Hepatite B – Anti-HBc Total (28/11)", res: "Não Reagente", obs: "Sem contato prévio" },
-        { exame: "Hepatite B – Anti-HBs (28/11)", res: "2,0 UI/L (Não Reag.)", obs: "Abaixo de 10 UI/L (avaliar vacina/reforço)" },
+        { exame: "Hepatite B – Anti-HBs (28/11)", res: "2,0 UI/L (Não Reag.)", obs: "Atenção: abaixo de 10 UI/L (avaliar vacina/reforço)" },
         { exame: "Hepatite C – Anti-HCV (28/11)", res: "Não Reagente", obs: "Normal" },
-        { exame: "EAS Urina (05/12)", res: "Proteínas + (30 mg/dL)", obs: "Nitrito, sangue e leucócitos ausentes" },
-        { exame: "Cultura de Urina (05/12)", res: "Conferir via original", obs: "Texto exibiu 'houve crescimento bacteriano.' sem contagem/antibiograma" }
+        { exame: "EAS Urina (05/12)", res: "Proteínas + (30 mg/dL)", obs: "Nitrito, sangue e leucócitos negativos/ausentes" },
+        { exame: "Cultura de Urina (05/12)", res: "Conferir via original", obs: "Texto digitalizado exibiu 'houve crescimento bacteriano.' sem contagem nem antibiograma" },
+        { exame: "Indisponíveis (falta reagente)", res: "PCR, PSA Total/Livre", obs: "Sódio (12/12) e Ferro/Vit D na SES também indisponíveis" }
       ],
 
-      diarioPadrao: [
-        {
-          id: "w_20261220_tarde",
-          data: "2026-12-20",
-          hora: "16:20",
-          turno: "Tarde (14h–20h)",
-          acomp: "Ione",
-          passagem: "Extraído do WhatsApp",
-          tipo: "Intercorrência",
-          alerta: "Lúcido",
-          sintomas: ["Tremores / espasmos leves"],
-          edema: "Não informado",
-          alim: "Comeu bem / quase tudo",
-          agua: "Dúvida: 500 mL vs. 1 L",
-          urina: "Não informado",
-          evac: "Não observado",
-          cateter: "Curativo soltando / trocado",
-          pa: "—",
-          glic: "128",
-          spo2: "",
-          peso: "",
-          hd: "Não",
-          meds: { "Carbonato de cálcio": "Tomou", "Diurético (2 cp)": "Tomou", "Tasulil": "Pendente noite" },
-          obs: "Tremores voltaram mais leves à tarde. Técnico chamou enfermeira, que orientou cálcio às 18h (tomou após jantar). Almoçou e jantou bem; glicemia 118 (13h24) e 128 (16h36)."
-        },
-        {
-          id: "w_20261220_manha",
-          data: "2026-12-20",
-          hora: "11:42",
-          turno: "Manhã (08h–14h)",
-          acomp: "Ione",
-          passagem: "Extraído do WhatsApp",
-          tipo: "Medicação",
-          alerta: "Lúcido",
-          sintomas: ["Nenhum"],
-          edema: "Não informado",
-          alim: "Comeu bem / quase tudo",
-          agua: "Dúvida: paciente disse 1 L",
-          urina: "Não informado",
-          evac: "Não observado",
-          cateter: "Curativo soltando / trocado",
-          pa: "—",
-          glic: "118",
-          spo2: "",
-          peso: "",
-          hd: "Não",
-          meds: { "Levotiroxina": "Paciente disse que tomou", "Renovi B": "Tomou", "AAS": "Paciente disse que tomou" },
-          obs: "Relatou ter tomado levotiroxina e AAS sem acompanhamento direto; curativo do cateter trocado na hora do almoço. Cálcio da gaveta deve ser guardado enquanto o hospital estiver fornecendo."
-        },
-        {
-          id: "w_20261218_hd",
-          data: "2026-12-18",
-          hora: "18:19",
-          turno: "Noite (20h–08h)",
-          acomp: "Sidney",
-          passagem: "Rendeu Lorrany (Extraído do WhatsApp)",
-          tipo: "Hemodiálise",
-          alerta: "Lúcido",
-          sintomas: ["Tremores / espasmos leves"],
-          edema: "Não informado",
-          alim: "Comeu bem / quase tudo",
-          agua: "—",
-          urina: "—",
-          evac: "Não observado",
-          cateter: "Curativo firme, sem sinal de inchaço",
-          pa: "12x8",
-          glic: "124",
-          spo2: "",
-          peso: "",
-          hd: "Sim – realizada (sem reação)",
-          meds: { "Gabapentina": "Tomou", "AAS": "Confirmado 12h" },
-          obs: "Nefrologista confirmou AAS após almoço, manteve gabapentina e prescreveu carbonato de cálcio 500 mg M/T/N; reforçou ecocardiograma. Aviso de surto COVID-19 no HRT (uso de máscara). HD noturna terminou ~22h38."
-        }
-      ],
-
-      perguntasPadrao: [
-        { id: "p1", prio: "alta", status: "Aberta", texto: "Confirmar prescrição escrita: Levotiroxina é 150 mcg (não mg)? Dose atual de Furosemida (3+3 ou 2 cp)? Losartana segue ativa? Qual foi o remédio venoso de 16/12 ('selicato de feracerato')?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p2", prio: "alta", status: "Aberta", texto: "Esclarecer por escrito a origem dos cistos renais: laudo 08/12 fala em doença policística (familiar) vs. relato de 11/12 (Dra. Fernanda) diz adquirida/multifatorial.", resp: "", prof: "", quem: "", data: "" },
-        { id: "p3", prio: "alta", status: "Aberta", texto: "Avaliar queda do cálcio para 8,0 mg/dL (19/12), retorno dos tremores leves (20/12) e possível papel da gabapentina / eletrólitos / uremia.", resp: "", prof: "", quem: "", data: "" },
-        { id: "p4", prio: "alta", status: "Aberta", texto: "Queda gradual da hemoglobina (12,1 → 10,2 g/dL), eritroblastos 0,12 e saturação de transferrina 12% (Sabin): qual plano de ferro EV ou eritropoetina?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p5", prio: "alta", status: "Aberta", texto: "Cobrar laudos dos exames já realizados: exame retal (08/12), tomografia de pernas/pés (10/12) e eletrocardiograma (11/12) + confirmar via original da urocultura (05/12).", resp: "", prof: "", quem: "", data: "" },
-        { id: "p6", prio: "alta", status: "Aberta", texto: "Qual o limite oficial diário de líquidos (500 mL, 800 mL ou 1 L) e avaliação nutricional para a perda de peso (92 → 83 kg)?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p7", prio: "media", status: "Aberta", texto: "Confirmar datas/horários oficiais de todas as sessões de HD, se as coletas são pré ou pós-sessão, e previsão de troca pelo cateter de longa permanência.", resp: "", prof: "", quem: "", data: "" },
-        { id: "p8", prio: "media", status: "Aberta", texto: "Quando será feito o ecocardiograma (solicitado em 29/11 e reforçado em 18/12) e como interpretar a Troponina I (27,6 → 33,6 ng/L)?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p9", prio: "media", status: "Aberta", texto: "Potássio (voltou a 4,9 em 19/12), subida/queda de creatinina, ureia e fósforo (5,9–7,4 mg/dL): precisa ajuste alimentar ou quelante de fósforo?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p10", prio: "media", status: "Aberta", texto: "Qual conduta definitiva para ácido úrico / gota e inchaço do pé direito (13/12)?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p11", prio: "media", status: "Aberta", texto: "PTH caiu de 365,2 → 188,3 → 99,6 pg/mL e Vit D subiu para 44 ng/mL: manter Addera D3 50.000 UI aos sábados?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p12", prio: "media", status: "Aberta", texto: "Anti-HBs = 2,0 UI/L (não reagente): quando iniciar esquema/reforço vacinal de Hepatite B? Como prevenir contágio no surto de COVID-19 do HRT?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p13", prio: "ok", status: "Aberta", texto: "TSH 6,46 e T4 livre 1,52 (28/11): repetir em fase estável e revisar dose da levotiroxina?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p14", prio: "ok", status: "Aberta", texto: "VHS 55 mm/h sem PCR disponível (e PSA Total/Livre indisponíveis): precisa refazer externamente?", resp: "", prof: "", quem: "", data: "" },
-        { id: "p15", prio: "ok", status: "Aberta", texto: "Quais critérios e previsão de alta / acompanhamento pós-alta (vaga de hemodiálise, TCB, revisão glicêmica para evitar nova hipoglicemia grave)?", resp: "", prof: "", quem: "", data: "" }
+      checklistPadrao: [
+        { id: "chk1", texto: "Avaliar queda do cálcio para 8,0 mg/dL (19/12) e relação com eventuais tremores ou espasmos.", prio: "alta", done: false },
+        { id: "chk2", texto: "Discutir queda gradual da hemoglobina (11,9 → 10,2 g/dL), eritroblastos (0,12) e saturação de transferrina baixa (12% no Sabin) — necessidade de ferro EV ou eritropoetina.", prio: "alta", done: false },
+        { id: "chk3", texto: "Confirmar visualmente a via impressa da cultura de urina de 05/12 (texto possivelmente truncado).", prio: "alta", done: false },
+        { id: "chk4", texto: "Correlacionar Troponina I (27,6 → 33,6 ng/L) com sintomas e eletrocardiograma.", prio: "media", done: false },
+        { id: "chk5", texto: "Verificar controle do fósforo (5,9 – 7,4 mg/dL): ajustes alimentares ou uso de quelante.", prio: "media", done: false },
+        { id: "chk6", texto: "Solicitar orientação sobre vacinação/reforço para Hepatite B (Anti-HBs = 2,0 UI/L).", prio: "media", done: false },
+        { id: "chk7", texto: "Reavaliar TSH (6,46) e T4 Livre (1,52) em momento clínico estável.", prio: "ok", done: false },
+        { id: "chk8", texto: "Checar se exames pendentes por falta de reagente (PCR, PSA Total e Livre) precisam ser refeitos externamente.", prio: "ok", done: false }
       ]
     };
 
-    const MEDS_TOQUE = [
-      "Levotiroxina (jejum)",
-      "Renovi B (pós-café)",
-      "Furosemida",
-      "Losartana",
-      "AAS (pós-almoço)",
-      "Carbonato de cálcio (M/T/N)",
-      "Gabapentina",
-      "Tasulil (noite)",
-      "Addera D3 (SÁBADO)"
-    ];
-
-    /* ================= STORAGE & UTILITÁRIOS ================= */
-    const K_DIARIO = "sn_diario_v2";
-    const K_VITAIS = "sn_vitais_v2";
-    const K_HD = "sn_hd_v2";
-    const K_PERG = "sn_perguntas_v2";
-    const K_THEME = "sn_theme_v2";
-
+    /* ================= ESTADO & UTILITÁRIOS ================= */
     let currentRange = "all";
     let currentCat = "todos";
-    let currentQFilter = "todos";
     let charts = {};
     let currentPdfUrl = null;
-    let quickMedState = {};
+    const STORAGE_KEY = "painel_saude_seu_neto_checklist_v1";
+
+    function fmtNum(v, dec) {
+      if (v === null || v === undefined) return "—";
+      if (typeof dec === "number") return Number(v).toFixed(dec).replace(".", ",");
+      return String(v).replace(".", ",");
+    }
 
     function escHtml(s) {
       return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
-    function parsePA(paStr) {
-      if (!paStr) return { sys: null, dia: null };
-      const m = new RegExp("(\\d{1,3})\\s*[xX/]\\s*(\\d{1,3})").exec(paStr);
-      if (!m) return { sys: null, dia: null };
-      let sys = Number(m[1]), dia = Number(m[2]);
-      if (sys < 30) sys *= 10;
-      if (dia < 20) dia *= 10;
-      return { sys, dia };
-    }
-    function safeGet(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed !== null && parsed !== undefined) return parsed;
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(fallback));
-    }
-    function safeSet(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-    }
-    function fmtNum(v, dec) {
-      if (v === null || v === undefined || v === "") return "—";
-      if (typeof dec === "number") return Number(v).toFixed(dec).replace(".", ",");
-      return String(v).replace(".", ",");
-    }
+
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
+
     function copiarTextoSeguro(texto, msgOk) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(texto).then(() => showToast(msgOk)).catch(() => fallbackCopy(texto, msgOk));
-      } else fallbackCopy(texto, msgOk);
+      } else {
+        fallbackCopy(texto, msgOk);
+      }
     }
     function fallbackCopy(texto, msgOk) {
       try {
         const ta = document.createElement("textarea");
-        ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select(); document.execCommand("copy");
-        document.body.removeChild(ta); showToast(msgOk);
-      } catch (e) { showToast("Não foi possível copiar automaticamente."); }
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(msgOk);
+      } catch (e) {
+        showToast("Não foi possível copiar automaticamente.");
+      }
     }
 
-    /* ================= THEME ================= */
-    function initTheme() {
-      let t = "light";
-      try { t = localStorage.getItem(K_THEME) || "light"; } catch (e) {}
-      document.documentElement.setAttribute("data-theme", t);
-      document.getElementById("btn-theme").textContent = t === "dark" ? "☀️" : "🌙";
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", cur);
-      document.getElementById("btn-theme").textContent = cur === "dark" ? "☀️" : "🌙";
-      try { localStorage.setItem(K_THEME, cur); } catch (e) {}
-      renderCharts();
-    }
-
-    /* ================= TABS ================= */
-    function ativarAba(target) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === target));
-      document.querySelectorAll(".bnav-btn").forEach(b => b.classList.toggle("active", b.dataset.btab === target));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
-      if (target === "graficos") renderCharts();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-    function irParaNovoTurno() {
-      ativarAba("diario");
-      setTimeout(() => { const el = document.getElementById("dtData"); if (el) el.focus(); }, 250);
-    }
-    function mudarSubtab(id) {
-      document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.sub === id));
-      document.querySelectorAll(".subpanel").forEach(p => p.classList.toggle("active", p.id === "sub-" + id));
-    }
-
-    /* ================= INIT HEADER & VISÃO GERAL ================= */
+    /* ================= RENDERIZAÇÃO ================= */
     function initHeader() {
       const p = RELATORIO_DADOS.paciente;
-      document.getElementById("hdr-title").textContent = "Painel & Diário de Bordo – " + p.nomeExibicao;
-      document.getElementById("hdr-sub").textContent = p.perfil + " • " + p.equipe;
-      document.getElementById("ultima-data-lbl").textContent = p.ultimaAtualizacaoExames;
-      document.getElementById("ultimo-relato-lbl").textContent = p.ultimoRelatoGrupo;
-      document.getElementById("hdr-badges").innerHTML = p.badges.map(b => `<span class="badge ${b.cls}">${escHtml(b.texto)}</span>`).join("");
-
-      const acompSel = document.getElementById("dtAcomp");
-      const acompFilt = document.getElementById("filtroTurnoAcomp");
-      acompSel.innerHTML = RELATORIO_DADOS.acompanhantes.map(a => `<option value="${escHtml(a)}">${escHtml(a)}</option>`).join("") + `<option value="Outro">Outro</option>`;
-      acompFilt.innerHTML = `<option value="todos">Todos acompanhantes</option>` + RELATORIO_DADOS.acompanhantes.map(a => `<option value="${escHtml(a)}">${escHtml(a)}</option>`).join("");
-      document.getElementById("acompanhantes-chips").innerHTML = RELATORIO_DADOS.acompanhantes.map(a => `<span class="pill info">${escHtml(a)}</span>`).join("");
-
-      const now = new Date();
-      document.getElementById("dtData").value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,"0")}-${String(now.getDate()).padStart(2,"0")}`;
-      document.getElementById("dtHora").value = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      document.getElementById("hdr-title").textContent = "Painel de Saúde – " + p.nomeExibicao;
+      document.getElementById("hdr-sub").textContent = p.perfil + " • Série: " + p.periodo;
+      document.getElementById("ultima-data-lbl").textContent = p.ultimaAtualizacao;
+      document.getElementById("hdr-badges").innerHTML = p.badges
+        .map(b => `<span class="badge ${b.destaque ? 'highlight' : ''}">${escHtml(b.texto)}</span>`).join("");
     }
 
     function renderVisaoGeral() {
-      const diario = safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao);
-      const ult = diario[0];
-      const vitais = safeGet(K_VITAIS, RELATORIO_DADOS.vitaisPadrao);
-      const ultGlic = [...vitais].reverse().find(v => v.glic !== null && v.glic !== undefined);
-      const ultPA = [...vitais].reverse().find(v => v.pa && v.pa !== "—" && v.pa !== "Normal");
-      const ultPeso = [...vitais].reverse().find(v => v.peso !== null && v.peso !== undefined);
-      const perguntas = safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-      const abertas = perguntas.filter(p => p.status !== "Respondida").length;
-
-      document.getElementById("status-strip").innerHTML = `
-        <div class="strip-box">
-          <span class="lbl">Último registro do diário</span>
-          <span class="big">${ult ? escHtml(ult.data.split("-").reverse().slice(0,2).join("/") + " • " + ult.hora) : "Sem registros"}</span>
-          <span class="sub">${ult ? escHtml(ult.acomp + " (" + ult.tipo + ")") : "Use + Novo Turno"}</span>
-        </div>
-        <div class="strip-box">
-          <span class="lbl">Últimos sinais informados</span>
-          <span class="big">Glic ${ultGlic ? escHtml(ultGlic.glic) : "—"} • PA ${ultPA ? escHtml(ultPA.pa) : "—"}</span>
-          <span class="sub">Peso mais recente: ${ultPeso ? escHtml(fmtNum(ultPeso.peso,1) + " kg (" + ultPeso.data + ")") : "—"}</span>
-        </div>
-        <div class="strip-box">
-          <span class="lbl">Perguntas p/ equipe</span>
-          <span class="big">${abertas} em aberto</span>
-          <span class="sub">De ${perguntas.length} itens monitorados (aba Perguntas)</span>
-        </div>
-        <div class="strip-box">
-          <span class="lbl">Última / próxima HD</span>
-          <span class="big">18/12 (noturna)</span>
-          <span class="sub">Confirmar próxima sessão &amp; cateter longa perm.</span>
-        </div>
-      `;
-
       document.getElementById("kpi-grid").innerHTML = RELATORIO_DADOS.kpis.map(k => `
         <div class="kpi-card ${k.status}">
           <div class="kpi-head">
@@ -1614,271 +999,46 @@
         </div>
       `).join("");
 
-      document.getElementById("destaques-list").innerHTML = RELATORIO_DADOS.destaques.map(d => `<li class="${d.tipo}">${d.texto}</li>`).join("");
-      document.getElementById("timeline-list").innerHTML = RELATORIO_DADOS.timeline.map(t => `<li class="${t.cls}"><strong>${escHtml(t.data)}:</strong> ${escHtml(t.texto)}</li>`).join("");
+      document.getElementById("destaques-list").innerHTML = RELATORIO_DADOS.destaques
+        .map(d => `<li class="${d.tipo}">${d.texto}</li>`).join("");
+
+      document.getElementById("timeline-list").innerHTML = RELATORIO_DADOS.timeline
+        .map(t => `<li class="${t.cls}"><strong>${escHtml(t.data)}:</strong> ${escHtml(t.texto)}</li>`).join("");
     }
 
-    /* ================= DIÁRIO DE TURNO ================= */
-    function initQuickChips() {
-      document.querySelectorAll("[data-single]").forEach(grp => {
-        grp.querySelectorAll(".toggle-chip").forEach(btn => {
-          btn.addEventListener("click", () => {
-            grp.querySelectorAll(".toggle-chip").forEach(b => b.classList.remove("sel"));
-            btn.classList.add("sel");
-          });
-        });
-      });
-      document.querySelectorAll("[data-multi]").forEach(grp => {
-        grp.querySelectorAll(".toggle-chip").forEach(btn => {
-          btn.addEventListener("click", () => {
-            if (btn.dataset.val === "Nenhum") {
-              grp.querySelectorAll(".toggle-chip").forEach(b => b.classList.remove("sel"));
-              btn.classList.add("sel");
-            } else {
-              const nen = grp.querySelector('[data-val="Nenhum"]');
-              if (nen) nen.classList.remove("sel");
-              btn.classList.toggle("sel");
-            }
-          });
-        });
-      });
-      renderQuickMeds();
-    }
-
-    function renderQuickMeds() {
-      document.getElementById("med-quick-checks").innerHTML = MEDS_TOQUE.map((m, idx) => {
-        const st = quickMedState[m] || "";
-        return `
-          <div class="med-check-row">
-            <span><strong>${escHtml(m)}</strong></span>
-            <div class="med-status-btns">
-              <button type="button" class="m-btn ${st === 'Tomou' ? 'active-ok' : ''}" onclick="setQuickMed(${idx}, 'Tomou')">Tomou</button>
-              <button type="button" class="m-btn ${st === 'Recusou' ? 'active-rec' : ''}" onclick="setQuickMed(${idx}, 'Recusou')">Recusou</button>
-              <button type="button" class="m-btn ${st === 'Não trouxe' ? 'active-fal' : ''}" onclick="setQuickMed(${idx}, 'Não trouxe')">Faltou</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-    function setQuickMed(idx, st) {
-      const med = MEDS_TOQUE[idx];
-      if (!med) return;
-      quickMedState[med] = quickMedState[med] === st ? "" : st;
-      renderQuickMeds();
-    }
-
-    function salvarRegistroTurno(e) {
-      e.preventDefault();
-      const alertaBtn = document.querySelector("#grp-alerta .toggle-chip.sel");
-      const sintomas = [...document.querySelectorAll("#grp-sintomas .toggle-chip.sel")].map(b => b.dataset.val);
-      const data = document.getElementById("dtData").value;
-      const hora = document.getElementById("dtHora").value;
-      const pa = document.getElementById("dtPA").value.trim();
-      const glic = document.getElementById("dtGlic").value.trim();
-      const spo2 = document.getElementById("dtSpO2").value.trim();
-      const peso = document.getElementById("dtPeso").value.trim();
-
-      const entry = {
-        id: "t_" + Date.now(),
-        data, hora,
-        turno: document.getElementById("dtTurno").value,
-        acomp: document.getElementById("dtAcomp").value,
-        passagem: document.getElementById("dtPassagem").value.trim(),
-        tipo: document.getElementById("dtTipo").value,
-        alerta: alertaBtn ? alertaBtn.dataset.val : "Lúcido",
-        sintomas: sintomas.length ? sintomas : ["Nenhum"],
-        edema: document.getElementById("dtEdema").value,
-        alim: document.getElementById("dtAlim").value,
-        agua: document.getElementById("dtAgua").value.trim(),
-        urina: document.getElementById("dtUrina").value.trim(),
-        evac: document.getElementById("dtEvac").value,
-        cateter: document.getElementById("dtCateter").value,
-        pa: pa || "—",
-        glic, spo2, peso,
-        hd: document.getElementById("dtHD").value,
-        meds: Object.fromEntries(Object.entries(quickMedState).filter(([,v]) => v)),
-        obs: document.getElementById("dtObs").value.trim()
-      };
-
-      const diario = safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao);
-      diario.unshift(entry);
-      safeSet(K_DIARIO, diario);
-
-      if (pa || glic || peso || spo2) {
-        const vitais = safeGet(K_VITAIS, RELATORIO_DADOS.vitaisPadrao);
-        const parsedPA = parsePA(pa);
-        const parts = data.split("-");
-        vitais.push({
-          data: parts.length === 3 ? `${parts[2]}/${parts[1]}` : data,
-          hora,
-          pa: pa || "—",
-          sys: parsedPA.sys,
-          dia: parsedPA.dia,
-          glic: glic ? Number(glic) : null,
-          peso: peso ? Number(peso) : null,
-          obs: (spo2 ? `SpO₂ ${spo2}% • ` : "") + `Diário (${entry.acomp})`
-        });
-        safeSet(K_VITAIS, vitais);
-        renderVitaisTabela();
-      }
-
-      document.getElementById("dtObs").value = "";
-      document.getElementById("dtPA").value = "";
-      document.getElementById("dtGlic").value = "";
-      document.getElementById("dtSpO2").value = "";
-      document.getElementById("dtPeso").value = "";
-      quickMedState = {};
-      renderQuickMeds();
-      renderDiario();
-      renderVisaoGeral();
-      showToast("Registro salvo no Diário de Turno!");
-    }
-
-    function excluirTurno(id) {
-      const diario = safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao).filter(i => i.id !== id);
-      safeSet(K_DIARIO, diario);
-      renderDiario();
-      renderVisaoGeral();
-      showToast("Registro removido.");
-    }
-
-    function renderDiario() {
-      const fTipo = document.getElementById("filtroTurnoTipo").value;
-      const fAcomp = document.getElementById("filtroTurnoAcomp").value;
-      const items = safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao).filter(it =>
-        (fTipo === "todos" || it.tipo === fTipo) &&
-        (fAcomp === "todos" || it.acomp === fAcomp)
-      );
-      if (!items.length) {
-        document.getElementById("diario-lista").innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">Nenhum registro encontrado para este filtro.</p>`;
-        return;
-      }
-      document.getElementById("diario-lista").innerHTML = items.map(it => {
-        const cls = it.tipo === "Intercorrência" ? "intercorrencia" : it.tipo === "Visita médica" ? "visita" : it.tipo === "Hemodiálise" ? "hemodialise" : "";
-        const dataBr = it.data.includes("-") ? it.data.split("-").reverse().join("/") : it.data;
-        const medStr = Object.entries(it.meds || {}).map(([k,v]) => `${escHtml(k)}: ${escHtml(v)}`).join(" • ");
-        return `
-          <div class="entry-card ${cls}">
-            <div class="entry-head">
-              <span class="entry-title">${escHtml(dataBr)} ${escHtml(it.hora)} — ${escHtml(it.acomp)} <span class="pill info">${escHtml(it.turno)}</span> <span class="pill ${cls === 'intercorrencia' ? 'alert' : 'good'}">${escHtml(it.tipo)}</span></span>
-              <div class="no-print" style="display:flex;gap:6px;">
-                <button type="button" class="btn btn-outline btn-sm" onclick="copiarTurnoPorId('${escHtml(it.id)}')">📲 WhatsApp</button>
-                <button type="button" class="btn btn-outline btn-sm" onclick="excluirTurno('${escHtml(it.id)}')">🗑️</button>
-              </div>
-            </div>
-            <div class="entry-body">
-              <div><strong>Alerta:</strong> ${escHtml(it.alerta)} • <strong>Sintomas:</strong> ${escHtml((it.sintomas || []).join(", "))} • <strong>Edema:</strong> ${escHtml(it.edema)}</div>
-              <div><strong>Sinais:</strong> PA ${escHtml(it.pa || "—")} | Glic ${escHtml(it.glic || "—")} | SpO₂ ${escHtml(it.spo2 || "—")} | Peso ${escHtml(it.peso || "—")} | <strong>HD:</strong> ${escHtml(it.hd)}</div>
-              <div><strong>Dieta/Água:</strong> ${escHtml(it.alim)} | ${escHtml(it.agua || "—")} | <strong>Urina:</strong> ${escHtml(it.urina || "—")} | <strong>Evac.:</strong> ${escHtml(it.evac)} | <strong>Cateter:</strong> ${escHtml(it.cateter)}</div>
-              ${medStr ? `<div><strong>Medicações:</strong> ${medStr}</div>` : ""}
-              ${it.obs ? `<div><strong>Notas/Equipe:</strong> ${escHtml(it.obs)}</div>` : ""}
-              ${it.passagem ? `<div style="font-size:0.76rem;color:var(--muted);"><em>Origem/Passagem: ${escHtml(it.passagem)}</em></div>` : ""}
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function formatarPassagemWhatsApp(it) {
-      const dataBr = it.data.includes("-") ? it.data.split("-").reverse().join("/") : it.data;
-      const medStr = Object.entries(it.meds || {}).map(([k,v]) => `${k} (${v})`).join(", ");
-      return [
-        `📋 *Passagem de Plantão – ${RELATORIO_DADOS.paciente.nomeExibicao}* (${dataBr} ${it.hora})`,
-        `• *Acompanhante:* ${it.acomp} | ${it.turno} | ${it.tipo}`,
-        `• *Estado:* ${it.alerta} | *Sintomas:* ${(it.sintomas || []).join(", ")}`,
-        `• *Sinais:* PA ${it.pa || "—"} | Glic ${it.glic || "—"} mg/dL | SpO₂ ${it.spo2 || "—"} | Peso ${it.peso || "—"}`,
-        `• *Alimentação/Água:* ${it.alim} | ${it.agua || "não informado"} | *Evac:* ${it.evac}`,
-        `• *Cateter/HD:* ${it.cateter} | HD: ${it.hd}`,
-        medStr ? `• *Medicações:* ${medStr}` : `• *Medicações:* confirmar no plantão`,
-        it.obs ? `• *Obs/Equipe:* ${it.obs}` : `• *Obs:* sem outras ocorrências informadas.`
-      ].join("\n");
-    }
-    function copiarTurnoPorId(id) {
-      const it = safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao).find(x => x.id === id);
-      if (it) copiarTextoSeguro(formatarPassagemWhatsApp(it), "Passagem de plantão copiada!");
-    }
-    function copiarUltimoPlantao() {
-      const it = safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao)[0];
-      if (!it) return showToast("Salve um registro primeiro.");
-      copiarTextoSeguro(formatarPassagemWhatsApp(it), "Última passagem copiada!");
-    }
-
-    /* ================= BACKUP JSON & CSV ================= */
-    function exportarJSON() {
-      const payload = {
-        exportadoEm: new Date().toISOString(),
-        diario: safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao),
-        vitais: safeGet(K_VITAIS, RELATORIO_DADOS.vitaisPadrao),
-        hd: safeGet(K_HD, RELATORIO_DADOS.hdPadrao),
-        perguntas: safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao)
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "backup_diario_seu_neto.json"; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Backup JSON exportado!");
-    }
-    function importarJSON(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const data = JSON.parse(ev.target.result);
-          if (Array.isArray(data.diario)) safeSet(K_DIARIO, data.diario);
-          if (Array.isArray(data.vitais)) safeSet(K_VITAIS, data.vitais);
-          if (Array.isArray(data.hd)) safeSet(K_HD, data.hd);
-          if (Array.isArray(data.perguntas)) safeSet(K_PERG, data.perguntas);
-          renderDiario(); renderVitaisTabela(); renderHDTabela(); renderChecklist(); renderVisaoGeral(); renderCharts();
-          showToast("Backup importado com sucesso!");
-        } catch (err) { showToast("Arquivo JSON inválido."); }
-      };
-      reader.readAsText(file);
-      e.target.value = "";
-    }
-    function exportarCSV() {
-      const rows = [["Data","Hora","Turno","Acompanhante","Tipo","Alerta","Sintomas","PA","Glicemia","SpO2","Peso","Alimentacao","Agua","Urina","Evacuacao","Cateter","HD","Observacoes"]];
-      safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao).forEach(it => {
-        rows.push([it.data, it.hora, it.turno, it.acomp, it.tipo, it.alerta, (it.sintomas||[]).join("; "), it.pa, it.glic, it.spo2, it.peso, it.alim, it.agua, it.urina, it.evac, it.cateter, it.hd, (it.obs||"").replace(/\n/g," ")]);
-      });
-      const csv = rows.map(r => r.map(c => `"${String(c ?? "").replace(/"/g,'""')}"`).join(",")).join("\n");
-      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = "diario_seu_neto.csv"; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("CSV exportado!");
-    }
-
-    /* ================= CHARTS & SINAIS VITAIS ================= */
     function getRangeSlice() {
       const d = RELATORIO_DADOS.datas;
       if (currentRange === "dez") return { start: 3, end: d.length };
       if (currentRange === "rec") return { start: 7, end: d.length };
       return { start: 0, end: d.length };
     }
-    function findExam(q) { return RELATORIO_DADOS.exames.find(e => e.nome.toLowerCase().includes(q.toLowerCase())); }
+
+    function findExam(nomeParcial) {
+      return RELATORIO_DADOS.exames.find(e => e.nome.toLowerCase().includes(nomeParcial.toLowerCase()));
+    }
 
     function buildChartConfigs(rangeStart, rangeEnd) {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const gridColor = isDark ? "#26334d" : "#e2e8f0";
-      const tickColor = isDark ? "#cbd5e1" : "#475569";
-
       const labels = RELATORIO_DADOS.datas.slice(rangeStart, rangeEnd);
-      const opts = (yT, y2T) => ({
-        responsive: true, maintainAspectRatio: false, spanGaps: true,
+      const ureia = findExam("Ureia").vals.slice(rangeStart, rangeEnd);
+      const creat = findExam("Creatinina").vals.slice(rangeStart, rangeEnd);
+      const fosf = findExam("Fósforo").vals.slice(rangeStart, rangeEnd);
+      const calc = findExam("Cálcio").vals.slice(rangeStart, rangeEnd);
+      const hb = findExam("Hemoglobina").vals.slice(rangeStart, rangeEnd);
+      const plaq = findExam("Plaquetas").vals.slice(rangeStart, rangeEnd);
+
+      const commonOpts = (yTitle, y2Title) => ({
+        responsive: true,
+        maintainAspectRatio: false,
+        spanGaps: true,
         interaction: { mode: "index", intersect: false },
-        plugins: { legend: { position: "top", labels: { boxWidth: 12, color: tickColor, font: { size: 11 } } } },
+        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 11 } } } },
         scales: {
-          x: { ticks: { color: tickColor }, grid: { color: gridColor } },
-          y: { title: { display: !!yT, text: yT, color: tickColor, font: { size: 10 } }, ticks: { color: tickColor }, grid: { color: gridColor } },
-          ...(y2T ? { y1: { position: "right", title: { display: true, text: y2T, color: tickColor, font: { size: 10 } }, ticks: { color: tickColor }, grid: { drawOnChartArea: false } } } : {})
+          y: { title: { display: !!yTitle, text: yTitle, font: { size: 10 } }, grid: { color: "#e2e8f0" } },
+          ...(y2Title ? {
+            y1: { position: "right", title: { display: true, text: y2Title, font: { size: 10 } }, grid: { drawOnChartArea: false } }
+          } : {})
         }
       });
-
-      const vitais = safeGet(K_VITAIS, RELATORIO_DADOS.vitaisPadrao);
-      const gList = vitais.filter(v => v.glic !== null && v.glic !== undefined);
-      const pList = vitais.filter(v => v.sys && v.dia);
 
       return {
         renal: {
@@ -1886,67 +1046,51 @@
           data: {
             labels,
             datasets: [
-              { label: "Ureia (mg/dL)", data: findExam("Ureia").vals.slice(rangeStart, rangeEnd), borderColor: "#0f766e", backgroundColor: "rgba(15,118,110,0.14)", tension: 0.3, fill: true, yAxisID: "y" },
-              { label: "Creatinina (mg/dL)", data: findExam("Creatinina").vals.slice(rangeStart, rangeEnd), borderColor: "#4338ca", backgroundColor: "rgba(67,56,202,0.08)", tension: 0.3, yAxisID: "y1" }
+              { label: "Ureia (mg/dL)", data: ureia, borderColor: "#0f766e", backgroundColor: "rgba(15,118,110,0.12)", tension: 0.3, fill: true, yAxisID: "y" },
+              { label: "Creatinina (mg/dL)", data: creat, borderColor: "#4338ca", backgroundColor: "rgba(67,56,202,0.08)", tension: 0.3, yAxisID: "y1" }
             ]
           },
-          options: opts("Ureia", "Creatinina")
+          options: commonOpts("Ureia", "Creatinina")
         },
         minerais: {
           type: "line",
           data: {
             labels,
             datasets: [
-              { label: "Fósforo (mg/dL)", data: findExam("Fósforo").vals.slice(rangeStart, rangeEnd), borderColor: "#d97706", backgroundColor: "rgba(217,119,6,0.14)", tension: 0.3, fill: true, yAxisID: "y" },
-              { label: "Cálcio (mg/dL)", data: findExam("Cálcio").vals.slice(rangeStart, rangeEnd), borderColor: "#0284c7", backgroundColor: "rgba(2,132,199,0.08)", tension: 0.3, yAxisID: "y1" }
+              { label: "Fósforo (mg/dL)", data: fosf, borderColor: "#d97706", backgroundColor: "rgba(217,119,6,0.12)", tension: 0.3, fill: true, yAxisID: "y" },
+              { label: "Cálcio (mg/dL)", data: calc, borderColor: "#0284c7", backgroundColor: "rgba(2,132,199,0.08)", tension: 0.3, yAxisID: "y1" }
             ]
           },
-          options: opts("Fósforo", "Cálcio")
+          options: commonOpts("Fósforo", "Cálcio")
         },
         hemo: {
           type: "line",
           data: {
             labels,
             datasets: [
-              { label: "Hemoglobina (g/dL)", data: findExam("Hemoglobina").vals.slice(rangeStart, rangeEnd), borderColor: "#e11d48", backgroundColor: "rgba(225,29,72,0.12)", tension: 0.3, fill: true, yAxisID: "y" },
-              { label: "Plaquetas (mil/µL)", data: findExam("Plaquetas").vals.slice(rangeStart, rangeEnd), borderColor: "#059669", backgroundColor: "rgba(5,150,105,0.08)", tension: 0.3, yAxisID: "y1" }
+              { label: "Hemoglobina (g/dL)", data: hb, borderColor: "#e11d48", backgroundColor: "rgba(225,29,72,0.10)", tension: 0.3, fill: true, yAxisID: "y" },
+              { label: "Plaquetas (mil/µL)", data: plaq, borderColor: "#059669", backgroundColor: "rgba(5,150,105,0.08)", tension: 0.3, yAxisID: "y1" }
             ]
           },
-          options: opts("Hemoglobina", "Plaquetas")
+          options: commonOpts("Hemoglobina", "Plaquetas")
         },
         pth: {
           type: "bar",
           data: {
             labels: RELATORIO_DADOS.pthSerie.map(p => p.data),
-            datasets: [{ label: "PTH Intacto (pg/mL)", data: RELATORIO_DADOS.pthSerie.map(p => p.val), backgroundColor: ["#be123c", "#f59e0b", "#10b981"], borderRadius: 8 }]
+            datasets: [{
+              label: "PTH Intacto (pg/mL)",
+              data: RELATORIO_DADOS.pthSerie.map(p => p.val),
+              backgroundColor: ["#be123c", "#f59e0b", "#10b981"],
+              borderRadius: 8
+            }]
           },
           options: {
-            responsive: true, maintainAspectRatio: false,
+            responsive: true,
+            maintainAspectRatio: false,
             plugins: { legend: { display: false } },
-            scales: {
-              x: { ticks: { color: tickColor }, grid: { color: gridColor } },
-              y: { beginAtZero: true, title: { display: true, text: "pg/mL", color: tickColor, font: { size: 10 } }, ticks: { color: tickColor }, grid: { color: gridColor } }
-            }
+            scales: { y: { beginAtZero: true, title: { display: true, text: "pg/mL", font: { size: 10 } } } }
           }
-        },
-        glic: {
-          type: "line",
-          data: {
-            labels: gList.map(v => `${v.data}${v.hora && v.hora !== "—" ? " " + v.hora : ""}`),
-            datasets: [{ label: "Glicemia Capilar (mg/dL)", data: gList.map(v => v.glic), borderColor: "#7e22ce", backgroundColor: "rgba(126,34,206,0.12)", tension: 0.25, fill: true, pointRadius: 4 }]
-          },
-          options: opts("mg/dL", null)
-        },
-        pa: {
-          type: "line",
-          data: {
-            labels: pList.map(v => v.data),
-            datasets: [
-              { label: "PA Sistólica (mmHg)", data: pList.map(v => v.sys), borderColor: "#e11d48", tension: 0.25 },
-              { label: "PA Diastólica (mmHg)", data: pList.map(v => v.dia), borderColor: "#0284c7", tension: 0.25 }
-            ]
-          },
-          options: opts("mmHg", null)
         }
       };
     }
@@ -1960,271 +1104,219 @@
       charts.minerais = new Chart(document.getElementById("chartMinerais"), cfgs.minerais);
       charts.hemo = new Chart(document.getElementById("chartHemo"), cfgs.hemo);
       charts.pth = new Chart(document.getElementById("chartPth"), cfgs.pth);
-      charts.glic = new Chart(document.getElementById("chartGlicemia"), cfgs.glic);
-      charts.pa = new Chart(document.getElementById("chartPA"), cfgs.pa);
     }
 
-    function mudarPeriodo(r) {
-      currentRange = r;
-      document.querySelectorAll("[data-range]").forEach(b => b.classList.toggle("active", b.dataset.range === r));
+    function mudarPeriodo(range) {
+      currentRange = range;
+      document.querySelectorAll("[data-range]").forEach(btn => btn.classList.toggle("active", btn.dataset.range === range));
       renderCharts();
     }
 
-    function salvarVital(e) {
-      e.preventDefault();
-      const data = document.getElementById("vData").value.trim();
-      const hora = document.getElementById("vHora").value.trim() || "—";
-      const pa = document.getElementById("vPA").value.trim() || "—";
-      const glic = document.getElementById("vGlic").value.trim();
-      const peso = document.getElementById("vPeso").value.trim();
-      const obs = document.getElementById("vObs").value.trim();
-      const parsedPA = parsePA(pa);
-      const vitais = safeGet(K_VITAIS, RELATORIO_DADOS.vitaisPadrao);
-      vitais.push({ data, hora, pa, sys: parsedPA.sys, dia: parsedPA.dia, glic: glic ? Number(glic) : null, peso: peso ? Number(peso) : null, obs: obs || "Lançamento manual" });
-      safeSet(K_VITAIS, vitais);
-      e.target.reset();
-      renderVitaisTabela(); renderCharts(); renderVisaoGeral();
-      showToast("Sinal vital adicionado!");
-    }
-
-    function renderVitaisTabela() {
-      const rows = safeGet(K_VITAIS, RELATORIO_DADOS.vitaisPadrao).slice().reverse();
-      document.getElementById("tabela-vitais").innerHTML = `
-        <thead><tr><th>Data</th><th>Hora</th><th>PA</th><th>Glicemia</th><th>Peso</th><th>Observação</th></tr></thead>
-        <tbody>
-          ${rows.map(r => {
-            const gCls = r.glic !== null && (r.glic < 70 || r.glic > 180) ? 'class="val-high"' : '';
-            const paCls = r.sys && (r.sys < 90 || r.sys >= 140) ? 'class="val-warn"' : '';
-            return `<tr><td><strong>${escHtml(r.data)}</strong></td><td>${escHtml(r.hora || "—")}</td><td ${paCls}>${escHtml(r.pa || "—")}</td><td ${gCls}>${r.glic !== null && r.glic !== undefined ? escHtml(r.glic) + " mg/dL" : "—"}</td><td>${r.peso ? escHtml(fmtNum(r.peso,1)) + " kg" : "—"}</td><td>${escHtml(r.obs || "")}</td></tr>`;
-          }).join("")}
-        </tbody>
-      `;
-    }
-
-    /* ================= TABELA EXAMES & PENDENTES ================= */
     function mudarCategoria(cat) {
       currentCat = cat;
-      document.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+      document.querySelectorAll("[data-cat]").forEach(btn => btn.classList.toggle("active", btn.dataset.cat === cat));
       renderTabela();
     }
+
     function classificarValor(ex, v) {
       if (v === null || v === undefined) return "";
       if (v < ex.min) return "val-low";
       if (v > ex.max) return ex.cat === "renal" || v > ex.max * 1.12 ? "val-high" : "val-warn";
       return "val-ok";
     }
+
     function renderTabela() {
       const q = (document.getElementById("buscaExame").value || "").trim().toLowerCase();
       const datas = RELATORIO_DADOS.datas;
       const lastIdx = datas.length - 1;
-      const filtered = RELATORIO_DADOS.exames.filter(e => (currentCat === "todos" || e.cat === currentCat) && (!q || e.nome.toLowerCase().includes(q)));
-      let html = `<thead><tr><th class="sticky-col">Exame (Unid.)</th>${datas.map((d,i)=>`<th ${i===lastIdx?'style="background:#0369a1;"':''}>${d}</th>`).join("")}<th>Referência</th></tr></thead><tbody>`;
+      const filtered = RELATORIO_DADOS.exames.filter(e =>
+        (currentCat === "todos" || e.cat === currentCat) &&
+        (!q || e.nome.toLowerCase().includes(q))
+      );
+
+      let html = `<thead><tr><th class="sticky-col">Exame (Unid.)</th>`;
+      datas.forEach((d, idx) => {
+        html += `<th ${idx === lastIdx ? 'style="background:#0369a1;"' : ''}>${d}</th>`;
+      });
+      html += `<th>Referência</th></tr></thead><tbody>`;
+
       filtered.forEach(ex => {
-        html += `<tr><td class="sticky-col">${escHtml(ex.nome)} <span style="color:var(--muted);font-weight:500;">(${escHtml(ex.unid)})</span></td>`;
-        ex.vals.forEach((v, i) => { html += `<td class="${classificarValor(ex,v)} ${i===lastIdx?'latest-col':''}">${fmtNum(v, ex.dec)}</td>`; });
+        html += `<tr><td class="sticky-col">${escHtml(ex.nome)} <span style="color:#64748b;font-weight:500;">(${escHtml(ex.unid)})</span></td>`;
+        ex.vals.forEach((v, idx) => {
+          const cls = [classificarValor(ex, v), idx === lastIdx ? "latest-col" : ""].join(" ").trim();
+          html += `<td class="${cls}">${fmtNum(v, ex.dec)}</td>`;
+        });
         html += `<td class="ref-col">${escHtml(ex.ref)}</td></tr>`;
       });
-      if (!filtered.length) html += `<tr><td colspan="${datas.length+2}" style="padding:18px;color:var(--muted);">Nenhum exame encontrado.</td></tr>`;
-      document.getElementById("tabela-exames").innerHTML = html + `</tbody>`;
-    }
-    function renderPendentes() {
-      document.getElementById("pendentes-box").innerHTML = `
-        <table class="mini-table">
-          <thead><tr><th>Exame / Procedimento</th><th>Status</th><th>Observação</th></tr></thead>
-          <tbody>${RELATORIO_DADOS.pendentes.map(p => `<tr><td><strong>${escHtml(p.exame)}</strong></td><td><span class="pill warn">${escHtml(p.status)}</span></td><td>${escHtml(p.motivo)}</td></tr>`).join("")}</tbody>
-        </table>
-      `;
+
+      if (!filtered.length) {
+        html += `<tr><td colspan="${datas.length + 2}" style="padding:18px;color:#64748b;">Nenhum exame encontrado para este filtro.</td></tr>`;
+      }
+      html += `</tbody>`;
+      document.getElementById("tabela-exames").innerHTML = html;
     }
 
-    /* ================= MEDICAÇÕES, HD & SEGURANÇA ================= */
-    function renderMedsHD() {
-      const badge = s => s === "alert" ? `<span class="pill alert">Confirmar</span>` : s === "warn" ? `<span class="pill warn">Atenção</span>` : `<span class="pill good">Citada</span>`;
-      document.getElementById("tabela-meds-atual").innerHTML = `
-        <thead><tr><th>Medicação (como citada)</th><th>Dose / Horário</th><th>Status</th><th>Alerta / Observação</th></tr></thead>
-        <tbody>${RELATORIO_DADOS.medsAtuais.map(m => `<tr><td><strong>${escHtml(m.med)}</strong></td><td>${escHtml(m.dose)}</td><td>${badge(m.status)}</td><td>${escHtml(m.obs)}</td></tr>`).join("")}</tbody>
-      `;
-      document.getElementById("tabela-meds-pre").innerHTML = `
-        <thead><tr><th>Medicação anterior (26/11)</th><th>Observação</th></tr></thead>
-        <tbody>${RELATORIO_DADOS.medsPre.map(m => `<tr><td><strong>${escHtml(m.med)}</strong></td><td>${escHtml(m.obs)}</td></tr>`).join("")}</tbody>
-      `;
-      document.getElementById("dieta-list").innerHTML = RELATORIO_DADOS.dietaInfo.map(i => `<li class="${i.tipo}">${i.texto}</li>`).join("");
-      document.getElementById("seguranca-list").innerHTML = RELATORIO_DADOS.segurancaInfo.map(i => `<li class="${i.tipo}">${i.texto}</li>`).join("");
-      renderHDTabela();
-    }
-    function salvarHD(e) {
-      e.preventDefault();
-      const hd = safeGet(K_HD, RELATORIO_DADOS.hdPadrao);
-      hd.push({
-        data: document.getElementById("hdData").value.trim(),
-        hora: document.getElementById("hdHora").value.trim() || "—",
-        status: document.getElementById("hdStatus").value,
-        coleta: document.getElementById("hdColeta").value,
-        acesso: "Informado no Diário",
-        obs: document.getElementById("hdObs").value.trim() || "—"
-      });
-      safeSet(K_HD, hd);
-      e.target.reset();
-      renderHDTabela();
-      showToast("Sessão de HD registrada!");
-    }
-    function renderHDTabela() {
-      const list = safeGet(K_HD, RELATORIO_DADOS.hdPadrao);
-      document.getElementById("tabela-hd").innerHTML = `
-        <thead><tr><th>Data</th><th>Duração / Horário</th><th>Status</th><th>Coleta sangue</th><th>Acesso</th><th>Observações (fonte)</th></tr></thead>
-        <tbody>${list.map(h => {
-          const p = h.status.includes("Realizada") ? "good" : h.status.includes("Complic") || h.status.includes("Incompleta") ? "alert" : "warn";
-          return `<tr><td><strong>${escHtml(h.data)}</strong></td><td>${escHtml(h.hora)}</td><td><span class="pill ${p}">${escHtml(h.status)}</span></td><td>${escHtml(h.coleta)}</td><td>${escHtml(h.acesso)}</td><td>${escHtml(h.obs)}</td></tr>`;
-        }).join("")}</tbody>
-      `;
-    }
-
-    /* ================= IMAGEM & SABIN ================= */
     function renderImagemSabin() {
       document.getElementById("sabin-bars").innerHTML = RELATORIO_DADOS.sabin.map(s => `
         <div>
-          <div class="bar-item-top"><strong>${escHtml(s.nome)}</strong><span><strong>${fmtNum(s.val)} ${escHtml(s.unid)}</strong> • ${escHtml(s.nota)}</span></div>
+          <div class="bar-item-top">
+            <strong>${escHtml(s.nome)}</strong>
+            <span><strong>${fmtNum(s.val)} ${escHtml(s.unid)}</strong> • ${escHtml(s.nota)}</span>
+          </div>
           <div class="bar-track"><div class="bar-fill ${s.status}" style="width:${s.pct}%;"></div></div>
           <div class="bar-ref">Referência: ${escHtml(s.ref)}</div>
         </div>
       `).join("");
+
       document.getElementById("ultrassom-box").innerHTML = RELATORIO_DADOS.ultrassons.map(u => `
-        <div style="margin-bottom:12px;padding:12px;background:var(--card-subtle);border-radius:12px;border-left:4px solid #0284c7;">
-          <div style="font-weight:700;color:var(--sky);font-size:0.9rem;margin-bottom:6px;">${escHtml(u.titulo)}</div>
-          <ul style="padding-left:18px;font-size:0.84rem;display:flex;flex-direction:column;gap:4px;">${u.itens.map(i=>`<li>${i}</li>`).join("")}</ul>
+        <div style="margin-bottom:14px;padding:12px;background:#f8fafc;border-radius:12px;border-left:4px solid #0284c7;">
+          <div style="font-weight:700;color:#0c4a6e;font-size:0.9rem;margin-bottom:6px;">${escHtml(u.titulo)}</div>
+          <ul style="padding-left:18px;font-size:0.84rem;display:flex;flex-direction:column;gap:4px;">
+            ${u.itens.map(i => `<li>${i}</li>`).join("")}
+          </ul>
         </div>
       `).join("");
+
+      const ctRows = RELATORIO_DADOS.cardioTireoide.map(r => `
+        <tr><td><strong>${escHtml(r.exame)}</strong></td><td>${escHtml(r.res)}</td><td>${escHtml(r.ref)}</td><td>${escHtml(r.obs)}</td></tr>
+      `).join("");
       document.getElementById("cardio-tireoide-box").innerHTML = `
-        <table class="mini-table"><thead><tr><th>Exame</th><th>Resultado</th><th>Ref.</th><th>Nota</th></tr></thead>
-        <tbody>${RELATORIO_DADOS.cardioTireoide.map(r=>`<tr><td><strong>${escHtml(r.exame)}</strong></td><td>${escHtml(r.res)}</td><td>${escHtml(r.ref)}</td><td>${escHtml(r.obs)}</td></tr>`).join("")}</tbody></table>
+        <table class="mini-table">
+          <thead><tr><th>Exame</th><th>Resultado</th><th>Ref.</th><th>Nota</th></tr></thead>
+          <tbody>${ctRows}</tbody>
+        </table>
       `;
+
+      const srRows = RELATORIO_DADOS.sorologiasUrina.map(r => `
+        <tr><td><strong>${escHtml(r.exame)}</strong></td><td>${escHtml(r.res)}</td><td>${escHtml(r.obs)}</td></tr>
+      `).join("");
       document.getElementById("sorologias-box").innerHTML = `
-        <table class="mini-table"><thead><tr><th>Exame</th><th>Resultado</th><th>Observação</th></tr></thead>
-        <tbody>${RELATORIO_DADOS.sorologiasUrina.map(r=>`<tr><td><strong>${escHtml(r.exame)}</strong></td><td>${escHtml(r.res)}</td><td>${escHtml(r.obs)}</td></tr>`).join("")}</tbody></table>
+        <table class="mini-table">
+          <thead><tr><th>Exame</th><th>Resultado</th><th>Observação</th></tr></thead>
+          <tbody>${srRows}</tbody>
+        </table>
       `;
     }
 
-    /* ================= PERGUNTAS / CHECKLIST ================= */
-    function mudarFiltroQ(f) {
-      currentQFilter = f;
-      document.querySelectorAll("[data-qfilt]").forEach(b => b.classList.toggle("active", b.dataset.qfilt === f));
-      renderChecklist();
+    /* ================= CHECKLIST (LOCALSTORAGE SEGURO) ================= */
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(RELATORIO_DADOS.checklistPadrao));
     }
+
+    function saveChecklist(items) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
+    }
+
     function renderChecklist() {
-      const all = safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-      const list = currentQFilter === "todos" ? all : all.filter(i => i.status === currentQFilter);
+      const items = loadChecklist();
       const labelMap = { alta: "Prioridade alta", media: "Acompanhar", ok: "Rotina" };
-      if (!list.length) {
-        document.getElementById("checklist-container").innerHTML = `<p style="color:var(--muted);font-size:0.88rem;">Nenhum item neste filtro.</p>`;
-        return;
-      }
-      document.getElementById("checklist-container").innerHTML = list.map(item => `
-        <div class="q-card ${item.status === 'Respondida' ? 'respondida' : item.prio}">
-          <div class="q-top">
-            <input type="checkbox" ${item.status === 'Respondida' ? 'checked' : ''} onchange="toggleQDone('${escHtml(item.id)}')" />
-            <span class="q-text">${escHtml(item.texto)}</span>
-            <span class="pill ${item.status === 'Respondida' ? 'good' : item.prio === 'alta' ? 'alert' : item.prio === 'media' ? 'warn' : 'info'}">${item.status === 'Respondida' ? 'Respondida' : (labelMap[item.prio] || 'Item')}</span>
-          </div>
-          <div class="q-meta no-print">
-            <select onchange="updateQ('${escHtml(item.id)}','status',this.value)">
-              <option value="Aberta" ${item.status==='Aberta'?'selected':''}>Aberta</option>
-              <option value="Em acompanhamento" ${item.status==='Em acompanhamento'?'selected':''}>Em acompanhamento</option>
-              <option value="Respondida" ${item.status==='Respondida'?'selected':''}>Respondida</option>
-            </select>
-            <input type="text" value="${escHtml(item.resp || '')}" placeholder="Resposta da equipe..." onchange="updateQ('${escHtml(item.id)}','resp',this.value)" />
-            <input type="text" value="${escHtml(item.prof || '')}" placeholder="Médico / Especialidade" onchange="updateQ('${escHtml(item.id)}','prof',this.value)" />
-            <input type="text" value="${escHtml(item.quem || '')}" placeholder="Quem perguntou + data" onchange="updateQ('${escHtml(item.id)}','quem',this.value)" />
-          </div>
-          ${item.resp ? `<div style="margin-top:6px;font-size:0.8rem;color:var(--teal);"><strong>Resposta registrada:</strong> ${escHtml(item.resp)} ${item.prof ? '('+escHtml(item.prof)+')' : ''}</div>` : ""}
-        </div>
+      document.getElementById("checklist-container").innerHTML = items.map((item, idx) => `
+        <label class="check-item ${item.done ? 'done' : ''}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheck(${idx})" />
+          <span class="check-text">${escHtml(item.texto)}</span>
+          <span class="check-tag ${item.prio}">${labelMap[item.prio] || "Item"}</span>
+        </label>
       `).join("");
     }
-    function toggleQDone(id) {
-      const all = safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-      const it = all.find(x => x.id === id);
-      if (!it) return;
-      it.status = it.status === "Respondida" ? "Aberta" : "Respondida";
-      safeSet(K_PERG, all);
-      renderChecklist(); renderVisaoGeral();
+
+    function toggleCheck(idx) {
+      const items = loadChecklist();
+      if (!items[idx]) return;
+      items[idx].done = !items[idx].done;
+      saveChecklist(items);
+      renderChecklist();
     }
-    function updateQ(id, field, val) {
-      const all = safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-      const it = all.find(x => x.id === id);
-      if (!it) return;
-      it[field] = val;
-      safeSet(K_PERG, all);
-      renderChecklist(); renderVisaoGeral();
-    }
+
     function adicionarItemCheck() {
       const inp = document.getElementById("novoItemCheck");
       const texto = (inp.value || "").trim();
       if (!texto) return;
-      const all = safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-      all.unshift({ id: "u_" + Date.now(), prio: document.getElementById("novaPrioCheck").value, status: "Aberta", texto, resp: "", prof: "", quem: "", data: "" });
-      safeSet(K_PERG, all);
+      const items = loadChecklist();
+      items.push({ id: "u_" + Date.now(), texto, prio: "media", done: false });
+      saveChecklist(items);
       inp.value = "";
-      renderChecklist(); renderVisaoGeral();
-      showToast("Pergunta adicionada!");
+      renderChecklist();
+      showToast("Item adicionado ao checklist!");
     }
+
     function resetarChecklist() {
-      safeSet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-      renderChecklist(); renderVisaoGeral();
-      showToast("Lista de perguntas restaurada.");
+      const def = JSON.parse(JSON.stringify(RELATORIO_DADOS.checklistPadrao));
+      saveChecklist(def);
+      renderChecklist();
+      showToast("Checklist restaurado.");
     }
+
     function copiarChecklist() {
-      const items = safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-      const txt = `📋 *Pauta Médica – ${RELATORIO_DADOS.paciente.nomeExibicao}*\n\n` +
-        items.map((i,idx) => `${i.status==='Respondida'?'✅':'⬜'} ${idx+1}. ${i.texto}${i.resp ? ' → Resp.: ' + i.resp : ''}`).join("\n");
-      copiarTextoSeguro(txt, "Pauta médica copiada!");
+      const items = loadChecklist();
+      const txt = "📋 *Pauta para a próxima avaliação – " + RELATORIO_DADOS.paciente.nomeExibicao + "*\n\n" +
+        items.map(i => `${i.done ? "✅" : "⬜"} ${i.texto}`).join("\n");
+      copiarTextoSeguro(txt, "Pauta copiada!");
     }
 
     function copiarWhatsApp() {
       const txt = [
-        `📋 *Resumo Atualizado – ${RELATORIO_DADOS.paciente.nomeExibicao}*`,
-        `_(Exames até ${RELATORIO_DADOS.paciente.ultimaAtualizacaoExames} • Relatos até ${RELATORIO_DADOS.paciente.ultimoRelatoGrupo})_`,
+        `📋 *Resumo de Exames – ${RELATORIO_DADOS.paciente.nomeExibicao}*`,
+        `_(Atualizado em ${RELATORIO_DADOS.paciente.ultimaAtualizacao})_`,
         ``,
-        `✅ *Exames 19/12 (melhor nível renal):*`,
+        `✅ *Função Renal (19/12):*`,
         `• Ureia: 141 ➔ *128 mg/dL* _(era 275 em 26/11)_`,
-        `• Creatinina: 5,07 ➔ *4,25 mg/dL* _(eTFG 14)_`,
-        `• Potássio: *4,9 mmol/L* _(normal)_ | Fósforo: *5,9 mg/dL* _(em queda)_`,
-        `• Plaquetas: *244 mil/µL* _(normal)_`,
+        `• Creatinina: 5,07 ➔ *4,25 mg/dL* _(eTFG 14 mL/min)_`,
+        `• Potássio: 5,2 ➔ *4,9 mmol/L* _(normalizado)_`,
+        `• Fósforo: 7,4 ➔ *5,9 mg/dL* _(em queda)_`,
+        `• Sódio: *136 mmol/L* _(normal)_`,
         ``,
         `⚠️ *Pontos de Atenção:*`,
-        `• Cálcio *8,0 mg/dL* (baixo) — iniciou carbonato de cálcio M/T/N (18/12)`,
-        `• Tremores voltaram mais leves à tarde (20/12)`,
-        `• Hemoglobina *10,2 g/dL* (Sabin: Sat. transferrina *12%*, Vit D 44, PTH 99,6)`,
-        `• Glicemia 20/12: 118 (13h24) / 128 (16h36) | Último peso: 83 kg (13/12)`,
-        `• Confirmar: dose de Levotiroxina (mcg/mg), Furosemida, meta água (500 mL vs 1 L), origem dos cistos e laudos (retal 08/12, TC 10/12, ECG 11/12)`,
-        `• HRT: aviso de surto COVID-19 (usar máscara!) e curativo do cateter soltando`
+        `• Cálcio: 9,2 ➔ *8,0 mg/dL* _(baixo — ref. 8,8 a 10,0)_`,
+        `• Hemoglobina: 10,5 ➔ *10,2 g/dL* _(anemia leve; eritroblastos 0,12)_`,
+        `• Sabin (12/12): Vit D *44*, PTH *99,6*, Ferritina *227*, Saturação transferrina *12%* (baixa)`,
+        `• Troponina I: 27,6 (11/12) ➔ *33,6 ng/L* (12/12)`,
+        `• Hepatite B (Anti-HBs): *2,0 UI/L* _(avaliar vacina/reforço)_`,
+        `• Confirmar via original da urocultura de 05/12`,
+        ``,
+        `✅ *Plaquetas:* 211 ➔ *244 mil/µL* _(normal)_`
       ].join("\n");
-      copiarTextoSeguro(txt, "Resumo copiado para o WhatsApp!");
+      copiarTextoSeguro(txt, "Resumo copiado para colar no WhatsApp!");
     }
 
-    /* ================= IMPRESSÃO & PDF VETORIAL (5 PÁGINAS) ================= */
+    /* ================= IMPRESSÃO & EXPORTAÇÃO PDF VETORIAL ================= */
     function imprimirPagina() {
-      try { window.print(); }
-      catch (e) { showToast("Use o botão 'Baixar PDF' se a impressão estiver bloqueada."); }
+      try {
+        window.print();
+      } catch (e) {
+        showToast("Use o botão 'Baixar PDF' se a impressão estiver bloqueada.");
+      }
     }
+
     function renderOffscreenChartDataUrl(cfg, width, height) {
       return new Promise(resolve => {
         const canvas = document.createElement("canvas");
-        canvas.width = width; canvas.height = height;
-        canvas.style.position = "fixed"; canvas.style.left = "-9999px";
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.position = "fixed";
+        canvas.style.left = "-9999px";
         document.body.appendChild(canvas);
+
         const cloneOpts = JSON.parse(JSON.stringify(cfg.options || {}));
-        cloneOpts.responsive = false; cloneOpts.animation = false; cloneOpts.devicePixelRatio = 1;
-        if (cloneOpts.scales) {
-          Object.values(cloneOpts.scales).forEach(sc => {
-            if (sc.ticks) sc.ticks.color = "#334155";
-            if (sc.title) sc.title.color = "#334155";
-            if (sc.grid && sc.grid.color) sc.grid.color = "#e2e8f0";
-          });
-        }
-        if (cloneOpts.plugins && cloneOpts.plugins.legend && cloneOpts.plugins.legend.labels) {
-          cloneOpts.plugins.legend.labels.color = "#0f172a";
-        }
-        const instance = new Chart(canvas.getContext("2d"), { type: cfg.type, data: cfg.data, options: cloneOpts });
+        cloneOpts.responsive = false;
+        cloneOpts.animation = false;
+        cloneOpts.devicePixelRatio = 1;
+
+        const instance = new Chart(canvas.getContext("2d"), {
+          type: cfg.type,
+          data: cfg.data,
+          options: cloneOpts
+        });
+
         const imgData = canvas.toDataURL("image/png", 1.0);
-        instance.destroy(); document.body.removeChild(canvas);
+        instance.destroy();
+        document.body.removeChild(canvas);
         resolve(imgData);
       });
     }
@@ -2235,208 +1327,254 @@
         showToast("Biblioteca de PDF indisponível (verifique a internet).");
         return;
       }
-      const old = btn.textContent;
+
+      const oldLabel = btn.textContent;
       btn.textContent = "⏳ Gerando PDF...";
       btn.disabled = true;
+
       try {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
         const pageW = 210;
 
-        // Página 1
-        doc.setFillColor(15, 41, 66); doc.rect(0, 0, pageW, 38, "F");
-        doc.setFillColor(16, 185, 129); doc.rect(0, 36, pageW, 2.8, "F");
-        doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(17);
-        doc.text("Painel & Diário de Bordo – " + RELATORIO_DADOS.paciente.nomeExibicao, 14, 15);
-        doc.setFont("helvetica","normal"); doc.setFontSize(9.5);
-        doc.text(RELATORIO_DADOS.paciente.perfil, 14, 22);
-        doc.text(`Exames: ${RELATORIO_DADOS.paciente.periodo} | Relatos até ${RELATORIO_DADOS.paciente.ultimoRelatoGrupo}`, 14, 29);
+        // Página 1 — Capa + Status Cards + Destaques
+        doc.setFillColor(15, 41, 66);
+        doc.rect(0, 0, pageW, 38, "F");
+        doc.setFillColor(16, 185, 129);
+        doc.rect(0, 36, pageW, 3, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(18);
+        doc.text("Painel de Saúde – " + RELATORIO_DADOS.paciente.nomeExibicao, 14, 16);
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(10);
+        doc.text(RELATORIO_DADOS.paciente.perfil, 14, 23);
+        doc.text("Série consolidada: " + RELATORIO_DADOS.paciente.periodo + " | Atualizado em " + RELATORIO_DADOS.paciente.ultimaAtualizacao, 14, 30);
 
-        doc.setFillColor(159, 18, 57); doc.rect(14, 42, 182, 7.5, "F");
-        doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(7.5);
-        doc.text("Sinais de alarme (fraqueza intensa, palpitação, falta de ar, dor no peito ou desmaio): chamar a equipe imediatamente.", 17, 47);
-
-        const colors = { good:[16,185,129], warn:[245,158,11], alert:[225,29,72], info:[79,70,229] };
-        const bgColors = { good:[240,253,244], warn:[255,251,235], alert:[255,241,242], info:[238,242,255] };
-        RELATORIO_DADOS.kpis.forEach((k,i) => {
-          const x = 14 + (i%3)*62, y = 53 + Math.floor(i/3)*26;
-          doc.setFillColor(...(bgColors[k.status]||bgColors.info));
-          doc.setDrawColor(226,232,240);
-          doc.roundedRect(x, y, 58, 22.5, 2.5, 2.5, "FD");
-          doc.setFillColor(...(colors[k.status]||colors.info)); doc.rect(x, y, 58, 2.2, "F");
-          doc.setTextColor(71,85,105); doc.setFont("helvetica","bold"); doc.setFontSize(7);
-          doc.text(k.titulo.toUpperCase(), x+3, y+6.5);
-          doc.setTextColor(15,23,42); doc.setFontSize(12);
-          doc.text(`${k.valor} ${k.unidade}`, x+3, y+13.5);
-          doc.setFont("helvetica","normal"); doc.setFontSize(6.5); doc.setTextColor(71,85,105);
-          doc.text(doc.splitTextToSize(`${k.tag} • ${k.meta}`, 52).slice(0,2), x+3, y+18);
+        // Cartões 3x2
+        const colors = { good: [16,185,129], warn: [245,158,11], alert: [225,29,72], info: [79,70,229] };
+        const bgColors = { good: [240,253,244], warn: [255,251,235], alert: [255,241,242], info: [238,242,255] };
+        RELATORIO_DADOS.kpis.forEach((k, i) => {
+          const col = i % 3;
+          const row = Math.floor(i / 3);
+          const x = 14 + col * 62;
+          const y = 47 + row * 28;
+          const rgb = colors[k.status] || colors.info;
+          const bg = bgColors[k.status] || bgColors.info;
+          doc.setFillColor(...bg);
+          doc.setDrawColor(226, 232, 240);
+          doc.roundedRect(x, y, 58, 24, 3, 3, "FD");
+          doc.setFillColor(...rgb);
+          doc.rect(x, y, 58, 2.5, "F");
+          doc.setTextColor(71, 85, 105);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(7.5);
+          doc.text(k.titulo.toUpperCase(), x + 3, y + 7);
+          doc.setTextColor(15, 23, 42);
+          doc.setFontSize(12.5);
+          doc.text(k.valor + " " + k.unidade, x + 3, y + 14.5);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(6.8);
+          doc.setTextColor(71, 85, 105);
+          const lines = doc.splitTextToSize(k.tag + " • " + k.meta, 52);
+          doc.text(lines.slice(0, 2), x + 3, y + 19.5);
         });
 
+        doc.setTextColor(15, 41, 66);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("Destaques Clínicos Atuais", 14, 114);
         doc.autoTable({
-          startY: 110, theme: "grid", head: [["Destaques Clínicos & Pontos de Atenção"]],
-          body: RELATORIO_DADOS.destaques.map(d => [d.texto.replace(/<[^>]+>/g,"")]),
-          styles: { fontSize: 7.9, cellPadding: 2.5, textColor: [15,23,42] },
-          headStyles: { fillColor: [15,118,110] }, margin: { left: 14, right: 14 }
-        });
-
-        doc.autoTable({
-          startY: doc.lastAutoTable.finalY + 6, theme: "striped", head: [["Data", "Linha do Tempo Integrada (2021 – 20/12/2026)"]],
-          body: RELATORIO_DADOS.timeline.map(t => [t.data, t.texto]),
-          columnStyles: { 0: { cellWidth: 26, fontStyle: "bold" } },
-          styles: { fontSize: 7.6, cellPadding: 2.3 }, headStyles: { fillColor: [67,56,202] },
+          startY: 118,
+          theme: "grid",
+          head: [["Resumo"]],
+          body: RELATORIO_DADOS.destaques.map(d => [d.texto.replace(/<[^>]+>/g, "")]),
+          styles: { fontSize: 8.5, cellPadding: 3, textColor: [15, 23, 42] },
+          headStyles: { fillColor: [15, 118, 110] },
           margin: { left: 14, right: 14 }
         });
 
-        // Página 2 — 5 Gráficos
+        let curY = doc.lastAutoTable.finalY + 8;
+        doc.setTextColor(15, 41, 66);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("Linha do Tempo", 14, curY);
+        doc.autoTable({
+          startY: curY + 4,
+          theme: "striped",
+          head: [["Data", "Marcos Principais"]],
+          body: RELATORIO_DADOS.timeline.map(t => [t.data, t.texto]),
+          columnStyles: { 0: { cellWidth: 28, fontStyle: "bold" } },
+          styles: { fontSize: 8.2, cellPadding: 2.8 },
+          headStyles: { fillColor: [67, 56, 202] },
+          margin: { left: 14, right: 14 }
+        });
+
+        // Página 2 — 4 Gráficos nítidos (sempre em todo período)
         doc.addPage("a4", "portrait");
-        doc.setFillColor(67,56,202); doc.rect(0, 0, pageW, 16, "F");
-        doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(12);
-        doc.text("Gráficos de Evolução Laboratorial e Glicemia", 14, 10.5);
+        doc.setFillColor(67, 56, 202);
+        doc.rect(0, 0, pageW, 18, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(13);
+        doc.text("Gráficos de Evolução (26/11 a 19/12/2026)", 14, 12);
+
         if (typeof Chart !== "undefined") {
           const cfgs = buildChartConfigs(0, RELATORIO_DADOS.datas.length);
           const pairs = [
-            ["Ureia & Creatinina", cfgs.renal, 23],
-            ["Fósforo & Cálcio", cfgs.minerais, 75],
-            ["Hemoglobina & Plaquetas", cfgs.hemo, 127],
-            ["Paratormônio (PTH Intacto)", cfgs.pth, 179],
-            ["Glicemia Capilar (18/11 a 20/12)", cfgs.glic, 231]
+            ["Ureia & Creatinina", cfgs.renal, 28],
+            ["Fósforo & Cálcio", cfgs.minerais, 93],
+            ["Hemoglobina & Plaquetas", cfgs.hemo, 158],
+            ["Paratormônio (PTH Intacto)", cfgs.pth, 223]
           ];
           for (const [title, cfg, yPos] of pairs) {
-            doc.setTextColor(15,41,66); doc.setFont("helvetica","bold"); doc.setFontSize(9.2);
+            doc.setTextColor(15, 41, 66);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(10);
             doc.text(title, 14, yPos);
-            const img = await renderOffscreenChartDataUrl(cfg, 880, 225);
-            doc.addImage(img, "PNG", 14, yPos+2, 182, 44);
+            const img = await renderOffscreenChartDataUrl(cfg, 880, 270);
+            doc.addImage(img, "PNG", 14, yPos + 3, 182, 55);
           }
         }
 
-        // Página 3 — Landscape
+        // Página 3 — Tabela completa em PAISAGEM (landscape)
         doc.addPage("a4", "landscape");
-        doc.setFillColor(15,118,110); doc.rect(0, 0, 297, 15, "F");
-        doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(12);
-        doc.text("Tabela Completa de Exames (26/11 a 19/12/2026) & Pendências", 12, 10);
+        doc.setFillColor(15, 118, 110);
+        doc.rect(0, 0, 297, 16, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(12);
+        doc.text("Tabela Completa de Exames (26/11 a 19/12/2026)", 12, 11);
+
+        const head = [["Exame", ...RELATORIO_DADOS.datas, "Referência"]];
+        const body = RELATORIO_DADOS.exames.map(ex => [
+          `${ex.nome} (${ex.unid})`,
+          ...ex.vals.map(v => fmtNum(v, ex.dec)),
+          ex.ref
+        ]);
         doc.autoTable({
-          startY: 20,
-          head: [["Exame", ...RELATORIO_DADOS.datas, "Referência"]],
-          body: RELATORIO_DADOS.exames.map(ex => [`${ex.nome} (${ex.unid})`, ...ex.vals.map(v=>fmtNum(v,ex.dec)), ex.ref]),
-          theme: "grid", styles: { fontSize: 7.2, cellPadding: 2, halign: "center" },
+          startY: 22,
+          head,
+          body,
+          theme: "grid",
+          styles: { fontSize: 7.5, cellPadding: 2.2, halign: "center" },
           columnStyles: { 0: { halign: "left", cellWidth: 42, fontStyle: "bold" } },
-          headStyles: { fillColor: [15,41,66] }, margin: { left: 10, right: 10 },
-          didParseCell: d => {
-            if (d.section === "body" && d.column.index >= 1 && d.column.index <= RELATORIO_DADOS.datas.length) {
-              const ex = RELATORIO_DADOS.exames[d.row.index];
-              const v = ex.vals[d.column.index - 1];
+          headStyles: { fillColor: [15, 41, 66], textColor: 255 },
+          margin: { left: 10, right: 10 },
+          didParseCell: data => {
+            if (data.section === "body" && data.column.index >= 1 && data.column.index <= RELATORIO_DADOS.datas.length) {
+              const ex = RELATORIO_DADOS.exames[data.row.index];
+              const v = ex.vals[data.column.index - 1];
               if (v !== null && v !== undefined) {
-                if (v < ex.min) d.cell.styles.fillColor = [239,246,255];
-                else if (v > ex.max) d.cell.styles.fillColor = [255,241,242];
-                else d.cell.styles.fillColor = [236,253,245];
+                if (v < ex.min) data.cell.styles.fillColor = [239, 246, 255];
+                else if (v > ex.max) data.cell.styles.fillColor = [255, 241, 242];
+                else data.cell.styles.fillColor = [236, 253, 245];
               }
             }
           }
         });
-        doc.autoTable({
-          startY: doc.lastAutoTable.finalY + 5,
-          head: [["Exame / Pendência", "Status", "Observação"]],
-          body: RELATORIO_DADOS.pendentes.map(p => [p.exame, p.status, p.motivo]),
-          styles: { fontSize: 7, cellPadding: 1.8 }, headStyles: { fillColor: [180,83,9] },
-          margin: { left: 10, right: 10 }
-        });
 
-        // Página 4
+        // Página 4 — Sabin, Imagem, Troponina, Sorologias e Checklist
         doc.addPage("a4", "portrait");
-        doc.setFillColor(126,34,206); doc.rect(0, 0, pageW, 16, "F");
-        doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(12);
-        doc.text("Sabin, Ultrassons, Sorologias, Medicações & Hemodiálise", 14, 10.5);
+        doc.setFillColor(126, 34, 206);
+        doc.rect(0, 0, pageW, 18, "F");
+        doc.setTextColor(255, 255, 255);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(13);
+        doc.text("Sabin, Ultrassonografias, Outros Exames & Checklist", 14, 12);
 
         doc.autoTable({
-          startY: 20, head: [["Sabin (12/12)", "Resultado", "Ref.", "Nota"]],
+          startY: 24,
+          head: [["Sabin (12/12/2026)", "Resultado", "Referência", "Nota"]],
           body: RELATORIO_DADOS.sabin.map(s => [s.nome, `${fmtNum(s.val)} ${s.unid}`, s.ref, s.nota]),
-          styles: { fontSize: 7.4, cellPadding: 2 }, headStyles: { fillColor: [126,34,206] }, margin: { left: 14, right: 14 }
+          styles: { fontSize: 8, cellPadding: 2.5 },
+          headStyles: { fillColor: [126, 34, 206] },
+          margin: { left: 14, right: 14 }
         });
+
         doc.autoTable({
-          startY: doc.lastAutoTable.finalY + 4, head: [["Ultrassom / Exame", "Achados / Observação"]],
+          startY: doc.lastAutoTable.finalY + 6,
+          head: [["Ultrassonografia", "Principais Achados"]],
+          body: RELATORIO_DADOS.ultrassons.map(u => [u.titulo, u.itens.map(i => i.replace(/<[^>]+>/g, "")).join(" | ")]),
+          columnStyles: { 0: { cellWidth: 55, fontStyle: "bold" } },
+          styles: { fontSize: 7.8, cellPadding: 2.5 },
+          headStyles: { fillColor: [3, 105, 161] },
+          margin: { left: 14, right: 14 }
+        });
+
+        doc.autoTable({
+          startY: doc.lastAutoTable.finalY + 6,
+          head: [["Exame Complementar", "Resultado", "Observação"]],
           body: [
-            ...RELATORIO_DADOS.ultrassons.map(u => [u.titulo, u.itens.map(i=>i.replace(/<[^>]+>/g,"")).join(" | ")]),
-            ["Divergência origem cistos", "US 08/12: policística (familiar) vs. 11/12 (Dra. Fernanda): adquirida/multifatorial — confirmar por escrito."],
-            ...RELATORIO_DADOS.cardioTireoide.map(r => [r.exame, `${r.res} (${r.ref}) • ${r.obs}`]),
-            ...RELATORIO_DADOS.sorologiasUrina.map(r => [r.exame, `${r.res} • ${r.obs}`])
+            ...RELATORIO_DADOS.cardioTireoide.map(r => [r.exame, `${r.res} (${r.ref})`, r.obs]),
+            ...RELATORIO_DADOS.sorologiasUrina.map(r => [r.exame, r.res, r.obs])
           ],
-          columnStyles: { 0: { cellWidth: 52, fontStyle: "bold" } },
-          styles: { fontSize: 6.9, cellPadding: 1.8 }, headStyles: { fillColor: [3,105,161] }, margin: { left: 14, right: 14 }
+          styles: { fontSize: 7.6, cellPadding: 2.2 },
+          headStyles: { fillColor: [190, 18, 60] },
+          margin: { left: 14, right: 14 }
         });
+
+        const chk = loadChecklist();
         doc.autoTable({
-          startY: doc.lastAutoTable.finalY + 4, head: [["Medicação (internação)", "Dose / Horário", "Alerta / Confirmar"]],
-          body: RELATORIO_DADOS.medsAtuais.map(m => [m.med, m.dose, m.obs]),
-          styles: { fontSize: 6.8, cellPadding: 1.7 }, headStyles: { fillColor: [190,18,60] }, margin: { left: 14, right: 14 }
+          startY: doc.lastAutoTable.finalY + 6,
+          head: [["Status", "Checklist para a Próxima Avaliação Médica"]],
+          body: chk.map(c => [c.done ? "[X]" : "[ ]", c.texto]),
+          columnStyles: { 0: { cellWidth: 16, halign: "center", fontStyle: "bold" } },
+          styles: { fontSize: 8, cellPadding: 2.4 },
+          headStyles: { fillColor: [180, 83, 9] },
+          margin: { left: 14, right: 14 }
         });
 
-        // Página 5
-        doc.addPage("a4", "portrait");
-        doc.setFillColor(180,83,9); doc.rect(0, 0, pageW, 16, "F");
-        doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(12);
-        doc.text("Hemodiálise, Perguntas Médicas & Últimos Turnos", 14, 10.5);
-
-        const hd = safeGet(K_HD, RELATORIO_DADOS.hdPadrao);
-        doc.autoTable({
-          startY: 20, head: [["Data", "Duração", "Status", "Coleta", "Observação"]],
-          body: hd.map(h => [h.data, h.hora, h.status, h.coleta, h.obs]),
-          styles: { fontSize: 7.2, cellPadding: 1.9 }, headStyles: { fillColor: [126,34,206] }, margin: { left: 14, right: 14 }
-        });
-
-        const perg = safeGet(K_PERG, RELATORIO_DADOS.perguntasPadrao);
-        doc.autoTable({
-          startY: doc.lastAutoTable.finalY + 5, head: [["Status", "Pergunta / Pendência", "Resposta"]],
-          body: perg.map(p => [p.status, p.texto, p.resp || "—"]),
-          columnStyles: { 0: { cellWidth: 24, fontStyle: "bold" }, 2: { cellWidth: 42 } },
-          styles: { fontSize: 7.1, cellPadding: 2 }, headStyles: { fillColor: [180,83,9] }, margin: { left: 14, right: 14 }
-        });
-
-        const diario = safeGet(K_DIARIO, RELATORIO_DADOS.diarioPadrao).slice(0, 5);
-        doc.autoTable({
-          startY: doc.lastAutoTable.finalY + 5, head: [["Data/Hora", "Acomp.", "Tipo / Sinais", "Resumo do turno"]],
-          body: diario.map(it => [`${it.data} ${it.hora}`, it.acomp, `${it.tipo} | PA ${it.pa} | Glic ${it.glic||"—"}`, it.obs || "—"]),
-          columnStyles: { 0: { cellWidth: 26 }, 1: { cellWidth: 20 }, 2: { cellWidth: 46 } },
-          styles: { fontSize: 7, cellPadding: 1.9 }, headStyles: { fillColor: [15,41,66] }, margin: { left: 14, right: 14 }
-        });
-
-        const total = doc.internal.getNumberOfPages();
-        for (let i = 1; i <= total; i++) {
+        // Rodapé em todas as páginas
+        const totalPages = doc.internal.getNumberOfPages();
+        for (let i = 1; i <= totalPages; i++) {
           doc.setPage(i);
-          doc.setFontSize(7); doc.setTextColor(100,116,139);
-          const w = doc.internal.pageSize.getWidth(), h = doc.internal.pageSize.getHeight();
-          doc.text("Diário organizado pela família — não é prontuário, laudo nem parecer médico.", 14, h - 5.5);
-          doc.text(`Página ${i} de ${total}`, w - 26, h - 5.5);
+          doc.setFontSize(7.5);
+          doc.setTextColor(100, 116, 139);
+          const w = doc.internal.pageSize.getWidth();
+          const h = doc.internal.pageSize.getHeight();
+          doc.text("Painel familiar — não substitui prontuário oficial nem avaliação médica.", 14, h - 6);
+          doc.text(`Página ${i} de ${totalPages}`, w - 28, h - 6);
         }
 
         const blob = doc.output("blob");
         if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
         currentPdfUrl = URL.createObjectURL(blob);
+
         document.getElementById("pdfDownloadLink").href = currentPdfUrl;
         document.getElementById("pdfOpenLink").href = currentPdfUrl;
         document.getElementById("pdfModal").classList.add("open");
-        try { doc.save("painel_diario_seu_neto.pdf"); } catch (e) {}
+
+        try {
+          doc.save("painel_saude_seu_neto.pdf");
+        } catch (e) {}
       } catch (err) {
         console.error(err);
         showToast("Erro ao gerar PDF: " + (err && err.message ? err.message : "tente novamente."));
       } finally {
-        btn.textContent = old; btn.disabled = false;
+        btn.textContent = oldLabel;
+        btn.disabled = false;
       }
     }
-    function fecharModalPdf() { document.getElementById("pdfModal").classList.remove("open"); }
 
-    /* ================= EVENTOS ================= */
-    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => ativarAba(btn.dataset.tab)));
-    document.querySelectorAll(".bnav-btn").forEach(btn => btn.addEventListener("click", () => ativarAba(btn.dataset.btab)));
+    function fecharModalPdf() {
+      document.getElementById("pdfModal").classList.remove("open");
+    }
+
+    /* ================= NAVEGAÇÃO ================= */
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + target));
+        if (target === "graficos") renderCharts();
+      });
+    });
 
     /* ================= INIT ================= */
-    initTheme();
     initHeader();
-    initQuickChips();
     renderVisaoGeral();
-    renderDiario();
-    renderVitaisTabela();
     renderTabela();
-    renderPendentes();
-    renderMedsHD();
     renderImagemSabin();
     renderChecklist();
     renderCharts();
